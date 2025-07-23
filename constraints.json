@@ -1,0 +1,6 @@
+{
+  "intent1": ["ac+ce+ef<ab+bd+df", "ab+bd+df<ac+cd+df", "ab+bd+df<ab+bd+dc+ce+ef"],
+  "intent2": ["ac+cd<ab+bd", "ac+cd<ab+bd+df+fe+ec+cd"],
+  "intent3": ["fd+db+ba<fe+ec+ca", "fe+ec+ca<fe+ec+cd+db+ba", "fe+ec+ca<fd+dc+ca"],
+  "intent4": ["fd+dc<fe+ec", "fd+dc<fe+ec+ca+ab+bd+dc"]
+}

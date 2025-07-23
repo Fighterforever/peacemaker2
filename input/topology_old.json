@@ -1,0 +1,60 @@
+{
+  "links": [
+    {
+            "node1": {
+                "name": "nodeA"
+            },
+            "node2": {
+                "name": "nodeB"
+            }
+    },
+    {
+            "node1": {
+                "name": "nodeA"
+            },
+            "node2": {
+                "name": "nodeC"
+            }
+    },
+    {
+            "node1": {
+                "name": "nodeB"
+            },
+            "node2": {
+                "name": "nodeD"
+            }
+    },
+    {
+            "node1": {
+                "name": "nodeC"
+            },
+            "node2": {
+                "name": "nodeD"
+            }
+    },
+    {
+            "node1": {
+                "name": "nodeC"
+            },
+            "node2": {
+                "name": "nodeE"
+            }
+    },
+    {
+            "node1": {
+                "name": "nodeE"
+            },
+            "node2": {
+                "name": "nodeF"
+            }
+    },
+    {
+            "node1": {
+                "name": "nodeD"
+            },
+            "node2": {
+                "name": "nodeF"
+            }
+    }
+  ]
+}

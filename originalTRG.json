@@ -1,0 +1,614 @@
+{
+    "edges": [
+        {
+            "node1": "Sloven.OSPF.OUT",
+            "node2": "Dravog.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Sloven.OSPF.OUT",
+            "node2": "Velenj.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Gornja.OSPF.OUT",
+            "node2": "Maribo.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Gornja.OSPF.OUT",
+            "node2": "Radenc.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Dravog.OSPF.OUT",
+            "node2": "Maribo.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Dravog.OSPF.OUT",
+            "node2": "Ravnen.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Dravog.OSPF.OUT",
+            "node2": "Sloven.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Dravog.OSPF.OUT",
+            "node2": "Velenj.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Velenj.OSPF.OUT",
+            "node2": "Celje.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Velenj.OSPF.OUT",
+            "node2": "Dravog.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Velenj.OSPF.OUT",
+            "node2": "Sloven.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Maribo.OSPF.OUT",
+            "node2": "Dravog.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Maribo.OSPF.OUT",
+            "node2": "Gornja.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Maribo.OSPF.OUT",
+            "node2": "Lasko.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Maribo.OSPF.OUT",
+            "node2": "Ljublj.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Maribo.OSPF.OUT",
+            "node2": "Ptuj.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Maribo.OSPF.OUT",
+            "node2": "SlovenID31.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Ravnen.OSPF.OUT",
+            "node2": "Dravog.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Koper.OSPF.OUT",
+            "node2": "Divaca.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Koper.OSPF.OUT",
+            "node2": "Izola.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Koper.OSPF.OUT",
+            "node2": "Kranj.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Koper.OSPF.OUT",
+            "node2": "Ljublj.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Izola.OSPF.OUT",
+            "node2": "Koper.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Izola.OSPF.OUT",
+            "node2": "Portor.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Postoj.OSPF.OUT",
+            "node2": "Ljublj.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Postoj.OSPF.OUT",
+            "node2": "Senoze.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Portor.OSPF.OUT",
+            "node2": "Divaca.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Portor.OSPF.OUT",
+            "node2": "Izola.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Murska.OSPF.OUT",
+            "node2": "Ljutom.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Murska.OSPF.OUT",
+            "node2": "Radenc.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Ljublj.OSPF.OUT",
+            "node2": "NovaGo.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Bled.OSPF.OUT",
+            "node2": "Kranj.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Bled.OSPF.OUT",
+            "node2": "Tolmin.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Ptuj.OSPF.OUT",
+            "node2": "Maribo.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Ptuj.OSPF.OUT",
+            "node2": "Ormoz.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Ptuj.OSPF.OUT",
+            "node2": "Rogasj.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Kranj.OSPF.OUT",
+            "node2": "Bled.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Kranj.OSPF.OUT",
+            "node2": "Jeseni.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Kranj.OSPF.OUT",
+            "node2": "Koper.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Kranj.OSPF.OUT",
+            "node2": "Ljublj.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Jeseni.OSPF.OUT",
+            "node2": "Kranj.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Divaca.OSPF.OUT",
+            "node2": "Ajdovs.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Divaca.OSPF.OUT",
+            "node2": "Koper.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Divaca.OSPF.OUT",
+            "node2": "Portor.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Divaca.OSPF.OUT",
+            "node2": "Senoze.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Krsko.OSPF.OUT",
+            "node2": "NovoMe.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Krsko.OSPF.OUT",
+            "node2": "Rogasj.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Sezana.OSPF.OUT",
+            "node2": "Senoze.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Ljutom.OSPF.OUT",
+            "node2": "Murska.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Ljutom.OSPF.OUT",
+            "node2": "Ormoz.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Tolmin.OSPF.OUT",
+            "node2": "Bled.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Tolmin.OSPF.OUT",
+            "node2": "NovaGo.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Kovevj.OSPF.OUT",
+            "node2": "Ljublj.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Kovevj.OSPF.OUT",
+            "node2": "NovoMe.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Trbovl.OSPF.OUT",
+            "node2": "Lasko.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Trbovl.OSPF.OUT",
+            "node2": "Ljublj.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Radenc.OSPF.OUT",
+            "node2": "Gornja.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Radenc.OSPF.OUT",
+            "node2": "Murska.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Rogasj.OSPF.OUT",
+            "node2": "Krsko.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Rogasj.OSPF.OUT",
+            "node2": "Ptuj.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "SlovenID31.OSPF.OUT",
+            "node2": "Celje.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "SlovenID31.OSPF.OUT",
+            "node2": "Maribo.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "NovaGo.OSPF.OUT",
+            "node2": "Ajdovs.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "NovaGo.OSPF.OUT",
+            "node2": "Ljublj.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "NovaGo.OSPF.OUT",
+            "node2": "Tolmin.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Celje.OSPF.OUT",
+            "node2": "Kamnik.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Celje.OSPF.OUT",
+            "node2": "Lasko.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Celje.OSPF.OUT",
+            "node2": "SlovenID31.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Celje.OSPF.OUT",
+            "node2": "Velenj.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Ormoz.OSPF.OUT",
+            "node2": "Ljutom.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Ormoz.OSPF.OUT",
+            "node2": "Ptuj.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Senoze.OSPF.OUT",
+            "node2": "Divaca.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Senoze.OSPF.OUT",
+            "node2": "Postoj.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Senoze.OSPF.OUT",
+            "node2": "Sezana.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Kamnik.OSPF.OUT",
+            "node2": "Celje.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Kamnik.OSPF.OUT",
+            "node2": "Ljublj.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Ajdovs.OSPF.OUT",
+            "node2": "Divaca.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Ajdovs.OSPF.OUT",
+            "node2": "NovaGo.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Lasko.OSPF.OUT",
+            "node2": "Celje.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Lasko.OSPF.OUT",
+            "node2": "Ljublj.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Lasko.OSPF.OUT",
+            "node2": "Maribo.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Lasko.OSPF.OUT",
+            "node2": "Trbovl.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "NovoMe.OSPF.OUT",
+            "node2": "Kovevj.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "NovoMe.OSPF.OUT",
+            "node2": "Krsko.OSPF.IN",
+            "cost": 1
+        },
+        {
+            "node1": "Sloven.OSPF.IN",
+            "node2": "Sloven.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Gornja.OSPF.IN",
+            "node2": "Gornja.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Dravog.OSPF.IN",
+            "node2": "Dravog.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Velenj.OSPF.IN",
+            "node2": "Velenj.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Maribo.OSPF.IN",
+            "node2": "Maribo.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Ravnen.OSPF.IN",
+            "node2": "Ravnen.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Koper.OSPF.IN",
+            "node2": "Koper.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Izola.OSPF.IN",
+            "node2": "Izola.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Postoj.OSPF.IN",
+            "node2": "Postoj.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Portor.OSPF.IN",
+            "node2": "Portor.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Murska.OSPF.IN",
+            "node2": "Murska.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Ljublj.STATIC.192.168.23.0.IN",
+            "node2": "Ljublj.STATIC.192.168.23.0.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Ljublj.OSPF.IN",
+            "node2": "Ljublj.OSPF.OUT",
+            "cost": 340
+        },
+        {
+            "node1": "Bled.OSPF.IN",
+            "node2": "Bled.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Ptuj.OSPF.IN",
+            "node2": "Ptuj.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Kranj.OSPF.IN",
+            "node2": "Kranj.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Jeseni.OSPF.IN",
+            "node2": "Jeseni.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Divaca.OSPF.IN",
+            "node2": "Divaca.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Krsko.OSPF.IN",
+            "node2": "Krsko.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Sezana.OSPF.IN",
+            "node2": "Sezana.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Ljutom.OSPF.IN",
+            "node2": "Ljutom.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Tolmin.OSPF.IN",
+            "node2": "Tolmin.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Kovevj.OSPF.IN",
+            "node2": "Kovevj.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Trbovl.OSPF.IN",
+            "node2": "Trbovl.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Radenc.OSPF.IN",
+            "node2": "Radenc.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Rogasj.OSPF.IN",
+            "node2": "Rogasj.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "SlovenID31.OSPF.IN",
+            "node2": "SlovenID31.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "NovaGo.OSPF.IN",
+            "node2": "NovaGo.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Celje.OSPF.IN",
+            "node2": "Celje.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Ormoz.OSPF.IN",
+            "node2": "Ormoz.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Senoze.OSPF.IN",
+            "node2": "Senoze.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Kamnik.OSPF.IN",
+            "node2": "Kamnik.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Ajdovs.OSPF.IN",
+            "node2": "Ajdovs.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Lasko.OSPF.IN",
+            "node2": "Lasko.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "NovoMe.OSPF.IN",
+            "node2": "NovoMe.OSPF.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "Postoj.OSPF.IN",
+            "node2": "DESTINATION",
+            "cost": 0
+        },
+        {
+            "node1": "SOURCE",
+            "node2": "Ljublj.STATIC.192.168.23.0.OUT",
+            "cost": 0
+        },
+        {
+            "node1": "SOURCE",
+            "node2": "Ljublj.OSPF.OUT",
+            "cost": 0
+        }
+    ]
+}

@@ -1,0 +1,756 @@
+{
+    "routers": [
+        "NodeID0",
+        "NodeID1",
+        "CostaR",
+        "Panama",
+        "Venezu",
+        "Curaca",
+        "Columb",
+        "NodeID7",
+        "NodeID8",
+        "NodeID9",
+        "Bonair",
+        "StVinc",
+        "Mexico",
+        "NodeID13",
+        "NodeID14",
+        "NodeID15",
+        "Turksa",
+        "NodeID17",
+        "Antigu",
+        "Guadel",
+        "Domini",
+        "Martin",
+        "NodeID22",
+        "Barbad",
+        "NodeID24",
+        "Grenad",
+        "NodeID26",
+        "NodeID27",
+        "NodeID28",
+        "NodeID29",
+        "Bahama",
+        "NodeID31",
+        "NodeID32",
+        "NodeID33",
+        "NodeID34",
+        "NodeID35",
+        "Ecuado",
+        "NodeID37",
+        "NodeID38",
+        "NodeID39",
+        "Jamaic",
+        "NodeID41",
+        "USA",
+        "Cayman",
+        "NodeID44",
+        "NodeID45",
+        "NodeID46",
+        "StKitt",
+        "StMart",
+        "NodeID49",
+        "NodeID50",
+        "Surina",
+        "Guyana",
+        "Trinid",
+        "StCroi",
+        "DominiID55",
+        "NodeID56",
+        "Puerto",
+        "NodeID58",
+        "NodeID59",
+        "NodeID60",
+        "Nicara",
+        "NodeID62",
+        "NodeID63",
+        "ElSalv",
+        "Guatem",
+        "Belize",
+        "NodeID67",
+        "Hondur",
+        "NodeID69"
+    ],
+    "links": [
+        {
+            "node1": {
+                "name": "NodeID0"
+            },
+            "node2": {
+                "name": "NodeID1"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID0"
+            },
+            "node2": {
+                "name": "NodeID27"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID1"
+            },
+            "node2": {
+                "name": "NodeID34"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID1"
+            },
+            "node2": {
+                "name": "NodeID37"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID1"
+            },
+            "node2": {
+                "name": "Columb"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID1"
+            },
+            "node2": {
+                "name": "NodeID7"
+            }
+        },
+        {
+            "node1": {
+                "name": "CostaR"
+            },
+            "node2": {
+                "name": "NodeID9"
+            }
+        },
+        {
+            "node1": {
+                "name": "CostaR"
+            },
+            "node2": {
+                "name": "Panama"
+            }
+        },
+        {
+            "node1": {
+                "name": "CostaR"
+            },
+            "node2": {
+                "name": "Nicara"
+            }
+        },
+        {
+            "node1": {
+                "name": "Panama"
+            },
+            "node2": {
+                "name": "NodeID27"
+            }
+        },
+        {
+            "node1": {
+                "name": "Panama"
+            },
+            "node2": {
+                "name": "NodeID34"
+            }
+        },
+        {
+            "node1": {
+                "name": "Venezu"
+            },
+            "node2": {
+                "name": "Curaca"
+            }
+        },
+        {
+            "node1": {
+                "name": "Venezu"
+            },
+            "node2": {
+                "name": "NodeID7"
+            }
+        },
+        {
+            "node1": {
+                "name": "Curaca"
+            },
+            "node2": {
+                "name": "Puerto"
+            }
+        },
+        {
+            "node1": {
+                "name": "Curaca"
+            },
+            "node2": {
+                "name": "Bonair"
+            }
+        },
+        {
+            "node1": {
+                "name": "Curaca"
+            },
+            "node2": {
+                "name": "StVinc"
+            }
+        },
+        {
+            "node1": {
+                "name": "Columb"
+            },
+            "node2": {
+                "name": "NodeID38"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID8"
+            },
+            "node2": {
+                "name": "StMart"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID8"
+            },
+            "node2": {
+                "name": "NodeID50"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID8"
+            },
+            "node2": {
+                "name": "StCroi"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID9"
+            },
+            "node2": {
+                "name": "NodeID27"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID9"
+            },
+            "node2": {
+                "name": "NodeID46"
+            }
+        },
+        {
+            "node1": {
+                "name": "StVinc"
+            },
+            "node2": {
+                "name": "Trinid"
+            }
+        },
+        {
+            "node1": {
+                "name": "Mexico"
+            },
+            "node2": {
+                "name": "Belize"
+            }
+        },
+        {
+            "node1": {
+                "name": "Mexico"
+            },
+            "node2": {
+                "name": "NodeID15"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID13"
+            },
+            "node2": {
+                "name": "NodeID29"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID13"
+            },
+            "node2": {
+                "name": "NodeID14"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID13"
+            },
+            "node2": {
+                "name": "NodeID31"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID15"
+            },
+            "node2": {
+                "name": "NodeID26"
+            }
+        },
+        {
+            "node1": {
+                "name": "Turksa"
+            },
+            "node2": {
+                "name": "NodeID17"
+            }
+        },
+        {
+            "node1": {
+                "name": "Turksa"
+            },
+            "node2": {
+                "name": "DominiID55"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID17"
+            },
+            "node2": {
+                "name": "NodeID58"
+            }
+        },
+        {
+            "node1": {
+                "name": "Antigu"
+            },
+            "node2": {
+                "name": "Guadel"
+            }
+        },
+        {
+            "node1": {
+                "name": "Antigu"
+            },
+            "node2": {
+                "name": "StKitt"
+            }
+        },
+        {
+            "node1": {
+                "name": "Guadel"
+            },
+            "node2": {
+                "name": "Domini"
+            }
+        },
+        {
+            "node1": {
+                "name": "Domini"
+            },
+            "node2": {
+                "name": "Martin"
+            }
+        },
+        {
+            "node1": {
+                "name": "Domini"
+            },
+            "node2": {
+                "name": "StKitt"
+            }
+        },
+        {
+            "node1": {
+                "name": "Martin"
+            },
+            "node2": {
+                "name": "NodeID22"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID22"
+            },
+            "node2": {
+                "name": "NodeID24"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID22"
+            },
+            "node2": {
+                "name": "StCroi"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID22"
+            },
+            "node2": {
+                "name": "Barbad"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID24"
+            },
+            "node2": {
+                "name": "Grenad"
+            }
+        },
+        {
+            "node1": {
+                "name": "Grenad"
+            },
+            "node2": {
+                "name": "Trinid"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID26"
+            },
+            "node2": {
+                "name": "NodeID31"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID28"
+            },
+            "node2": {
+                "name": "Guatem"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID28"
+            },
+            "node2": {
+                "name": "Belize"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID28"
+            },
+            "node2": {
+                "name": "NodeID67"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID29"
+            },
+            "node2": {
+                "name": "NodeID67"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID29"
+            },
+            "node2": {
+                "name": "NodeID46"
+            }
+        },
+        {
+            "node1": {
+                "name": "Bahama"
+            },
+            "node2": {
+                "name": "NodeID59"
+            }
+        },
+        {
+            "node1": {
+                "name": "Bahama"
+            },
+            "node2": {
+                "name": "NodeID45"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID31"
+            },
+            "node2": {
+                "name": "NodeID49"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID31"
+            },
+            "node2": {
+                "name": "NodeID44"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID32"
+            },
+            "node2": {
+                "name": "NodeID59"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID32"
+            },
+            "node2": {
+                "name": "NodeID44"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID33"
+            },
+            "node2": {
+                "name": "NodeID49"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID33"
+            },
+            "node2": {
+                "name": "USA"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID33"
+            },
+            "node2": {
+                "name": "NodeID45"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID35"
+            },
+            "node2": {
+                "name": "Surina"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID35"
+            },
+            "node2": {
+                "name": "Guyana"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID35"
+            },
+            "node2": {
+                "name": "Trinid"
+            }
+        },
+        {
+            "node1": {
+                "name": "Ecuado"
+            },
+            "node2": {
+                "name": "NodeID37"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID38"
+            },
+            "node2": {
+                "name": "NodeID41"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID38"
+            },
+            "node2": {
+                "name": "USA"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID39"
+            },
+            "node2": {
+                "name": "Jamaic"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID39"
+            },
+            "node2": {
+                "name": "DominiID55"
+            }
+        },
+        {
+            "node1": {
+                "name": "Jamaic"
+            },
+            "node2": {
+                "name": "NodeID41"
+            }
+        },
+        {
+            "node1": {
+                "name": "Cayman"
+            },
+            "node2": {
+                "name": "NodeID46"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID44"
+            },
+            "node2": {
+                "name": "NodeID59"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID44"
+            },
+            "node2": {
+                "name": "NodeID45"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID45"
+            },
+            "node2": {
+                "name": "NodeID49"
+            }
+        },
+        {
+            "node1": {
+                "name": "StKitt"
+            },
+            "node2": {
+                "name": "StMart"
+            }
+        },
+        {
+            "node1": {
+                "name": "StMart"
+            },
+            "node2": {
+                "name": "Puerto"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID50"
+            },
+            "node2": {
+                "name": "Puerto"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID50"
+            },
+            "node2": {
+                "name": "StCroi"
+            }
+        },
+        {
+            "node1": {
+                "name": "DominiID55"
+            },
+            "node2": {
+                "name": "NodeID56"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID56"
+            },
+            "node2": {
+                "name": "Puerto"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID58"
+            },
+            "node2": {
+                "name": "NodeID59"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID60"
+            },
+            "node2": {
+                "name": "Hondur"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID60"
+            },
+            "node2": {
+                "name": "NodeID69"
+            }
+        },
+        {
+            "node1": {
+                "name": "Nicara"
+            },
+            "node2": {
+                "name": "NodeID69"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID62"
+            },
+            "node2": {
+                "name": "NodeID63"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID63"
+            },
+            "node2": {
+                "name": "ElSalv"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID63"
+            },
+            "node2": {
+                "name": "Guatem"
+            }
+        },
+        {
+            "node1": {
+                "name": "NodeID67"
+            },
+            "node2": {
+                "name": "Hondur"
+            }
+        }
+    ]
+}

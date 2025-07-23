@@ -1,0 +1,32 @@
+{
+  "intent1": [
+    "OSPF",
+    "path_preference",
+    "nodeA",
+    "nodeF",
+    ["nodeA", "nodeC", "nodeE", "nodeF"],
+    ["nodeA", "nodeB", "nodeD", "nodeF"]
+  ],
+  "intent2": [
+    "OSPF",
+    "simple",
+    "nodeA",
+    "nodeD",
+    ["nodeA", "nodeC", "nodeD"]
+  ],
+  "intent3": [
+    "OSPF",
+    "path_preference",
+    "nodeF",
+    "nodeA",
+    ["nodeF", "nodeD", "nodeB", "nodeA"],
+    ["nodeF", "nodeE", "nodeC", "nodeA"]
+  ],
+  "intent4": [
+    "OSPF",
+    "simple",
+    "nodeF",
+    "nodeC",
+    ["nodeF", "nodeD", "nodeC"]
+  ]
+}

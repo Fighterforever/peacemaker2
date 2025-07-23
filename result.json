@@ -1,0 +1,266 @@
+ospf_intents {'intent1': ['OSPF', 'path_preference', 'NodeID69', 'NodeID8', ['NodeID69', 'Nicara', 'CostaR', 'Panama', 'NodeID34', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'Puerto', 'StMart', 'NodeID8'], ['NodeID69', 'Nicara', 'CostaR', 'Panama', 'NodeID34', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'Puerto', 'NodeID50', 'NodeID8']], 'intent2': ['OSPF', 'simple', 'NodeID69', 'NodeID8', ['NodeID69', 'Nicara', 'CostaR', 'Panama', 'NodeID34', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'Puerto', 'NodeID50', 'NodeID8']], 'intent3': ['OSPF', 'path_preference', 'NodeID15', 'StCroi', ['NodeID15', 'NodeID26', 'NodeID31', 'NodeID44', 'NodeID59', 'NodeID58', 'NodeID17', 'Turksa', 'DominiID55', 'NodeID56', 'Puerto', 'NodeID50', 'StCroi'], ['NodeID15', 'NodeID26', 'NodeID31', 'NodeID44', 'NodeID32', 'NodeID59', 'NodeID58', 'NodeID17', 'Turksa', 'DominiID55', 'NodeID56', 'Puerto', 'NodeID50', 'StCroi']], 'intent4': ['OSPF', 'simple', 'NodeID15', 'StCroi', ['NodeID15', 'NodeID26', 'NodeID31', 'NodeID44', 'NodeID32', 'NodeID59', 'NodeID58', 'NodeID17', 'Turksa', 'DominiID55', 'NodeID56', 'Puerto', 'NodeID50', 'StCroi']], 'intent5': ['OSPF', 'path_preference', 'Nicara', 'NodeID22', ['Nicara', 'CostaR', 'Panama', 'NodeID34', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'Puerto', 'NodeID50', 'StCroi', 'NodeID22'], ['Nicara', 'CostaR', 'NodeID9', 'NodeID27', 'NodeID0', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'Puerto', 'NodeID50', 'StCroi', 'NodeID22']], 'intent6': ['OSPF', 'simple', 'Nicara', 'NodeID22', ['Nicara', 'CostaR', 'NodeID9', 'NodeID27', 'NodeID0', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'Puerto', 'NodeID50', 'StCroi', 'NodeID22']], 'intent7': ['OSPF', 'path_preference', 'StCroi', 'NodeID14', ['StCroi', 'NodeID50', 'Puerto', 'NodeID56', 'DominiID55', 'Turksa', 'NodeID17', 'NodeID58', 'NodeID59', 'NodeID44', 'NodeID31', 'NodeID13', 'NodeID14'], ['StCroi', 'NodeID8', 'StMart', 'Puerto', 'NodeID56', 'DominiID55', 'Turksa', 'NodeID17', 'NodeID58', 'NodeID59', 'NodeID44', 'NodeID31', 'NodeID13', 'NodeID14']], 'intent8': ['OSPF', 'simple', 'StCroi', 'NodeID14', ['StCroi', 'NodeID8', 'StMart', 'Puerto', 'NodeID56', 'DominiID55', 'Turksa', 'NodeID17', 'NodeID58', 'NodeID59', 'NodeID44', 'NodeID31', 'NodeID13', 'NodeID14']], 'intent9': ['OSPF', 'path_preference', 'NodeID60', 'NodeID24', ['NodeID60', 'NodeID69', 'Nicara', 'CostaR', 'Panama', 'NodeID34', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'StVinc', 'Trinid', 'Grenad', 'NodeID24'], ['NodeID60', 'NodeID69', 'Nicara', 'CostaR', 'NodeID9', 'NodeID27', 'NodeID0', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'StVinc', 'Trinid', 'Grenad', 'NodeID24']], 'intent10': ['OSPF', 'simple', 'NodeID60', 'NodeID24', ['NodeID60', 'NodeID69', 'Nicara', 'CostaR', 'NodeID9', 'NodeID27', 'NodeID0', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'StVinc', 'Trinid', 'Grenad', 'NodeID24']], 'intent11': ['OSPF', 'Any_path', 'NodeID69', 'NodeID8', ['NodeID69', 'Nicara', 'CostaR', 'Panama', 'NodeID34', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'Puerto', 'StMart', 'NodeID8'], ['NodeID69', 'Nicara', 'CostaR', 'Panama', 'NodeID34', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'Puerto', 'NodeID50', 'NodeID8']], 'intent12': ['OSPF', 'simple', 'NodeID69', 'NodeID8', ['NodeID69', 'Nicara', 'CostaR', 'Panama', 'NodeID34', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'Puerto', 'StMart', 'NodeID8']], 'intent13': ['OSPF', 'Any_path', 'NodeID15', 'StCroi', ['NodeID15', 'NodeID26', 'NodeID31', 'NodeID44', 'NodeID59', 'NodeID58', 'NodeID17', 'Turksa', 'DominiID55', 'NodeID56', 'Puerto', 'NodeID50', 'StCroi'], ['NodeID15', 'NodeID26', 'NodeID31', 'NodeID44', 'NodeID32', 'NodeID59', 'NodeID58', 'NodeID17', 'Turksa', 'DominiID55', 'NodeID56', 'Puerto', 'NodeID50', 'StCroi']], 'intent14': ['OSPF', 'simple', 'NodeID15', 'StCroi', ['NodeID15', 'NodeID26', 'NodeID31', 'NodeID44', 'NodeID59', 'NodeID58', 'NodeID17', 'Turksa', 'DominiID55', 'NodeID56', 'Puerto', 'NodeID50', 'StCroi']], 'intent15': ['OSPF', 'Any_path', 'Nicara', 'NodeID22', ['Nicara', 'CostaR', 'Panama', 'NodeID34', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'Puerto', 'NodeID50', 'StCroi', 'NodeID22'], ['Nicara', 'CostaR', 'NodeID9', 'NodeID27', 'NodeID0', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'Puerto', 'NodeID50', 'StCroi', 'NodeID22']], 'intent16': ['OSPF', 'simple', 'Nicara', 'NodeID22', ['Nicara', 'CostaR', 'Panama', 'NodeID34', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'Puerto', 'NodeID50', 'StCroi', 'NodeID22']], 'intent17': ['OSPF', 'Any_path', 'StCroi', 'NodeID14', ['StCroi', 'NodeID50', 'Puerto', 'NodeID56', 'DominiID55', 'Turksa', 'NodeID17', 'NodeID58', 'NodeID59', 'NodeID44', 'NodeID31', 'NodeID13', 'NodeID14'], ['StCroi', 'NodeID8', 'StMart', 'Puerto', 'NodeID56', 'DominiID55', 'Turksa', 'NodeID17', 'NodeID58', 'NodeID59', 'NodeID44', 'NodeID31', 'NodeID13', 'NodeID14']], 'intent18': ['OSPF', 'simple', 'StCroi', 'NodeID14', ['StCroi', 'NodeID50', 'Puerto', 'NodeID56', 'DominiID55', 'Turksa', 'NodeID17', 'NodeID58', 'NodeID59', 'NodeID44', 'NodeID31', 'NodeID13', 'NodeID14']]}
+bgp_intents {}
+pri_intents {'priority1': {}, 'priority2': {'intent1': ['OSPF', 'path_preference', 'NodeID69', 'NodeID8', ['NodeID69', 'Nicara', 'CostaR', 'Panama', 'NodeID34', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'Puerto', 'StMart', 'NodeID8'], ['NodeID69', 'Nicara', 'CostaR', 'Panama', 'NodeID34', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'Puerto', 'NodeID50', 'NodeID8']], 'intent2': ['OSPF', 'simple', 'NodeID69', 'NodeID8', ['NodeID69', 'Nicara', 'CostaR', 'Panama', 'NodeID34', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'Puerto', 'NodeID50', 'NodeID8']], 'intent3': ['OSPF', 'path_preference', 'NodeID15', 'StCroi', ['NodeID15', 'NodeID26', 'NodeID31', 'NodeID44', 'NodeID59', 'NodeID58', 'NodeID17', 'Turksa', 'DominiID55', 'NodeID56', 'Puerto', 'NodeID50', 'StCroi'], ['NodeID15', 'NodeID26', 'NodeID31', 'NodeID44', 'NodeID32', 'NodeID59', 'NodeID58', 'NodeID17', 'Turksa', 'DominiID55', 'NodeID56', 'Puerto', 'NodeID50', 'StCroi']], 'intent4': ['OSPF', 'simple', 'NodeID15', 'StCroi', ['NodeID15', 'NodeID26', 'NodeID31', 'NodeID44', 'NodeID32', 'NodeID59', 'NodeID58', 'NodeID17', 'Turksa', 'DominiID55', 'NodeID56', 'Puerto', 'NodeID50', 'StCroi']], 'intent5': ['OSPF', 'path_preference', 'Nicara', 'NodeID22', ['Nicara', 'CostaR', 'Panama', 'NodeID34', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'Puerto', 'NodeID50', 'StCroi', 'NodeID22'], ['Nicara', 'CostaR', 'NodeID9', 'NodeID27', 'NodeID0', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'Puerto', 'NodeID50', 'StCroi', 'NodeID22']], 'intent6': ['OSPF', 'simple', 'Nicara', 'NodeID22', ['Nicara', 'CostaR', 'NodeID9', 'NodeID27', 'NodeID0', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'Puerto', 'NodeID50', 'StCroi', 'NodeID22']], 'intent7': ['OSPF', 'path_preference', 'StCroi', 'NodeID14', ['StCroi', 'NodeID50', 'Puerto', 'NodeID56', 'DominiID55', 'Turksa', 'NodeID17', 'NodeID58', 'NodeID59', 'NodeID44', 'NodeID31', 'NodeID13', 'NodeID14'], ['StCroi', 'NodeID8', 'StMart', 'Puerto', 'NodeID56', 'DominiID55', 'Turksa', 'NodeID17', 'NodeID58', 'NodeID59', 'NodeID44', 'NodeID31', 'NodeID13', 'NodeID14']], 'intent8': ['OSPF', 'simple', 'StCroi', 'NodeID14', ['StCroi', 'NodeID8', 'StMart', 'Puerto', 'NodeID56', 'DominiID55', 'Turksa', 'NodeID17', 'NodeID58', 'NodeID59', 'NodeID44', 'NodeID31', 'NodeID13', 'NodeID14']], 'intent9': ['OSPF', 'path_preference', 'NodeID60', 'NodeID24', ['NodeID60', 'NodeID69', 'Nicara', 'CostaR', 'Panama', 'NodeID34', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'StVinc', 'Trinid', 'Grenad', 'NodeID24'], ['NodeID60', 'NodeID69', 'Nicara', 'CostaR', 'NodeID9', 'NodeID27', 'NodeID0', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'StVinc', 'Trinid', 'Grenad', 'NodeID24']], 'intent10': ['OSPF', 'simple', 'NodeID60', 'NodeID24', ['NodeID60', 'NodeID69', 'Nicara', 'CostaR', 'NodeID9', 'NodeID27', 'NodeID0', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'StVinc', 'Trinid', 'Grenad', 'NodeID24']], 'intent11': ['OSPF', 'Any_path', 'NodeID69', 'NodeID8', ['NodeID69', 'Nicara', 'CostaR', 'Panama', 'NodeID34', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'Puerto', 'StMart', 'NodeID8'], ['NodeID69', 'Nicara', 'CostaR', 'Panama', 'NodeID34', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'Puerto', 'NodeID50', 'NodeID8']], 'intent12': ['OSPF', 'simple', 'NodeID69', 'NodeID8', ['NodeID69', 'Nicara', 'CostaR', 'Panama', 'NodeID34', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'Puerto', 'StMart', 'NodeID8']], 'intent13': ['OSPF', 'Any_path', 'NodeID15', 'StCroi', ['NodeID15', 'NodeID26', 'NodeID31', 'NodeID44', 'NodeID59', 'NodeID58', 'NodeID17', 'Turksa', 'DominiID55', 'NodeID56', 'Puerto', 'NodeID50', 'StCroi'], ['NodeID15', 'NodeID26', 'NodeID31', 'NodeID44', 'NodeID32', 'NodeID59', 'NodeID58', 'NodeID17', 'Turksa', 'DominiID55', 'NodeID56', 'Puerto', 'NodeID50', 'StCroi']], 'intent14': ['OSPF', 'simple', 'NodeID15', 'StCroi', ['NodeID15', 'NodeID26', 'NodeID31', 'NodeID44', 'NodeID59', 'NodeID58', 'NodeID17', 'Turksa', 'DominiID55', 'NodeID56', 'Puerto', 'NodeID50', 'StCroi']], 'intent15': ['OSPF', 'Any_path', 'Nicara', 'NodeID22', ['Nicara', 'CostaR', 'Panama', 'NodeID34', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'Puerto', 'NodeID50', 'StCroi', 'NodeID22'], ['Nicara', 'CostaR', 'NodeID9', 'NodeID27', 'NodeID0', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'Puerto', 'NodeID50', 'StCroi', 'NodeID22']], 'intent16': ['OSPF', 'simple', 'Nicara', 'NodeID22', ['Nicara', 'CostaR', 'Panama', 'NodeID34', 'NodeID1', 'NodeID7', 'Venezu', 'Curaca', 'Puerto', 'NodeID50', 'StCroi', 'NodeID22']], 'intent17': ['OSPF', 'Any_path', 'StCroi', 'NodeID14', ['StCroi', 'NodeID50', 'Puerto', 'NodeID56', 'DominiID55', 'Turksa', 'NodeID17', 'NodeID58', 'NodeID59', 'NodeID44', 'NodeID31', 'NodeID13', 'NodeID14'], ['StCroi', 'NodeID8', 'StMart', 'Puerto', 'NodeID56', 'DominiID55', 'Turksa', 'NodeID17', 'NodeID58', 'NodeID59', 'NodeID44', 'NodeID31', 'NodeID13', 'NodeID14']], 'intent18': ['OSPF', 'simple', 'StCroi', 'NodeID14', ['StCroi', 'NodeID50', 'Puerto', 'NodeID56', 'DominiID55', 'Turksa', 'NodeID17', 'NodeID58', 'NodeID59', 'NodeID44', 'NodeID31', 'NodeID13', 'NodeID14']]}}
+{
+    "analysis_info": {
+        "analysis_type": "correct_multi_priority_with_global_mus",
+        "total_intents": 18,
+        "first_priority_intents": [],
+        "second_priority_intents": [
+            "intent1",
+            "intent2",
+            "intent3",
+            "intent4",
+            "intent5",
+            "intent6",
+            "intent7",
+            "intent8",
+            "intent9",
+            "intent10",
+            "intent11",
+            "intent12",
+            "intent13",
+            "intent14",
+            "intent15",
+            "intent16",
+            "intent17",
+            "intent18"
+        ],
+        "analysis_time": "2025-07-22T14:05:02.840592",
+        "config": {
+            "bias": "MUSes",
+            "maximize": true,
+            "verbose": false,
+            "timeout": 1000000,
+            "max_results": 1000000,
+            "comms_ignore": false
+        }
+    },
+    "solutions": [
+        {
+            "solution_id": 1,
+            "mss": {
+                "intent_ids": [
+                    "intent1",
+                    "intent3",
+                    "intent5",
+                    "intent7",
+                    "intent9",
+                    "intent11",
+                    "intent12",
+                    "intent13",
+                    "intent14",
+                    "intent15",
+                    "intent16",
+                    "intent17",
+                    "intent18"
+                ],
+                "size": 13,
+                "composition": {
+                    "first_priority_contribution": [],
+                    "second_priority_contribution": [
+                        "intent1",
+                        "intent11",
+                        "intent12",
+                        "intent13",
+                        "intent14",
+                        "intent15",
+                        "intent16",
+                        "intent17",
+                        "intent18",
+                        "intent3",
+                        "intent5",
+                        "intent7",
+                        "intent9"
+                    ],
+                    "first_priority_size": 0,
+                    "second_priority_size": 13
+                }
+            },
+            "muses": [
+                {
+                    "intent_ids": [
+                        "intent10",
+                        "intent12"
+                    ],
+                    "size": 2
+                },
+                {
+                    "intent_ids": [
+                        "intent8",
+                        "intent7"
+                    ],
+                    "size": 2
+                },
+                {
+                    "intent_ids": [
+                        "intent5",
+                        "intent6"
+                    ],
+                    "size": 2
+                },
+                {
+                    "intent_ids": [
+                        "intent8",
+                        "intent18"
+                    ],
+                    "size": 2
+                },
+                {
+                    "intent_ids": [
+                        "intent9",
+                        "intent6"
+                    ],
+                    "size": 2
+                },
+                {
+                    "intent_ids": [
+                        "intent1",
+                        "intent2"
+                    ],
+                    "size": 2
+                },
+                {
+                    "intent_ids": [
+                        "intent3",
+                        "intent4"
+                    ],
+                    "size": 2
+                },
+                {
+                    "intent_ids": [
+                        "intent2",
+                        "intent12"
+                    ],
+                    "size": 2
+                },
+                {
+                    "intent_ids": [
+                        "intent4",
+                        "intent14"
+                    ],
+                    "size": 2
+                },
+                {
+                    "intent_ids": [
+                        "intent9",
+                        "intent10"
+                    ],
+                    "size": 2
+                }
+            ],
+            "remaining_intents": [
+                {
+                    "intent_id": "intent6",
+                    "reason_for_exclusion": "Involved in a conflict (MUS)"
+                },
+                {
+                    "intent_id": "intent8",
+                    "reason_for_exclusion": "Involved in a conflict (MUS)"
+                },
+                {
+                    "intent_id": "intent4",
+                    "reason_for_exclusion": "Involved in a conflict (MUS)"
+                },
+                {
+                    "intent_id": "intent10",
+                    "reason_for_exclusion": "Involved in a conflict (MUS)"
+                },
+                {
+                    "intent_id": "intent2",
+                    "reason_for_exclusion": "Involved in a conflict (MUS)"
+                }
+            ],
+            "analysis_info": {
+                "mus_collection_method": "global_mus"
+            },
+            "summary": {
+                "mss_size": 13,
+                "mss_first_priority_size": 0,
+                "mss_second_priority_size": 13,
+                "remaining_intents_count": 5,
+                "solution_muses_count": 10
+            }
+        }
+    ],
+    "global_muses": [
+        {
+            "intent_ids": [
+                "intent10",
+                "intent12"
+            ],
+            "size": 2
+        },
+        {
+            "intent_ids": [
+                "intent8",
+                "intent7"
+            ],
+            "size": 2
+        },
+        {
+            "intent_ids": [
+                "intent5",
+                "intent6"
+            ],
+            "size": 2
+        },
+        {
+            "intent_ids": [
+                "intent8",
+                "intent18"
+            ],
+            "size": 2
+        },
+        {
+            "intent_ids": [
+                "intent9",
+                "intent6"
+            ],
+            "size": 2
+        },
+        {
+            "intent_ids": [
+                "intent1",
+                "intent2"
+            ],
+            "size": 2
+        },
+        {
+            "intent_ids": [
+                "intent3",
+                "intent4"
+            ],
+            "size": 2
+        },
+        {
+            "intent_ids": [
+                "intent2",
+                "intent12"
+            ],
+            "size": 2
+        },
+        {
+            "intent_ids": [
+                "intent4",
+                "intent14"
+            ],
+            "size": 2
+        },
+        {
+            "intent_ids": [
+                "intent9",
+                "intent10"
+            ],
+            "size": 2
+        }
+    ],
+    "summary": {
+        "total_solutions": 1,
+        "global_muses_count": 10,
+        "first_priority_max_mss_count": 1,
+        "final_extended_mss_count": 1,
+        "best_mss_size": 13,
+        "unique_mus_patterns": 1
+    }
+}

@@ -1,0 +1,408 @@
+{
+    "routers": [
+        "Trbovl",
+        "Krsko",
+        "Celje",
+        "Lasko",
+        "Kranj",
+        "Bled",
+        "NovoMe",
+        "Ljublj",
+        "Tolmin",
+        "NovaGo",
+        "Portor",
+        "Gornja",
+        "Radenc",
+        "Rogasj",
+        "Senoze",
+        "Jeseni",
+        "Sezana",
+        "Divaca",
+        "Postoj",
+        "Ajdovs",
+        "Kovevj",
+        "Kamnik",
+        "Izola",
+        "Koper",
+        "Sloven",
+        "Velenj",
+        "Murska",
+        "Ljutom",
+        "Ormoz",
+        "Ptuj",
+        "Maribo",
+        "SlovenID31",
+        "Dravog",
+        "Ravnen"
+    ],
+    "links": [
+        {
+            "node1": {
+                "name": "Trbovl"
+            },
+            "node2": {
+                "name": "Lasko"
+            }
+        },
+        {
+            "node1": {
+                "name": "Trbovl"
+            },
+            "node2": {
+                "name": "Ljublj"
+            }
+        },
+        {
+            "node1": {
+                "name": "Krsko"
+            },
+            "node2": {
+                "name": "Rogasj"
+            }
+        },
+        {
+            "node1": {
+                "name": "Krsko"
+            },
+            "node2": {
+                "name": "NovoMe"
+            }
+        },
+        {
+            "node1": {
+                "name": "Celje"
+            },
+            "node2": {
+                "name": "Velenj"
+            }
+        },
+        {
+            "node1": {
+                "name": "Celje"
+            },
+            "node2": {
+                "name": "Lasko"
+            }
+        },
+        {
+            "node1": {
+                "name": "Celje"
+            },
+            "node2": {
+                "name": "Kamnik"
+            }
+        },
+        {
+            "node1": {
+                "name": "Celje"
+            },
+            "node2": {
+                "name": "SlovenID31"
+            }
+        },
+        {
+            "node1": {
+                "name": "Lasko"
+            },
+            "node2": {
+                "name": "Maribo"
+            }
+        },
+        {
+            "node1": {
+                "name": "Lasko"
+            },
+            "node2": {
+                "name": "Ljublj"
+            }
+        },
+        {
+            "node1": {
+                "name": "Kranj"
+            },
+            "node2": {
+                "name": "Jeseni"
+            }
+        },
+        {
+            "node1": {
+                "name": "Kranj"
+            },
+            "node2": {
+                "name": "Koper"
+            }
+        },
+        {
+            "node1": {
+                "name": "Kranj"
+            },
+            "node2": {
+                "name": "Bled"
+            }
+        },
+        {
+            "node1": {
+                "name": "Kranj"
+            },
+            "node2": {
+                "name": "Ljublj"
+            }
+        },
+        {
+            "node1": {
+                "name": "Bled"
+            },
+            "node2": {
+                "name": "Tolmin"
+            }
+        },
+        {
+            "node1": {
+                "name": "NovoMe"
+            },
+            "node2": {
+                "name": "Kovevj"
+            }
+        },
+        {
+            "node1": {
+                "name": "Ljublj"
+            },
+            "node2": {
+                "name": "NovaGo"
+            }
+        },
+        {
+            "node1": {
+                "name": "Ljublj"
+            },
+            "node2": {
+                "name": "Postoj"
+            }
+        },
+        {
+            "node1": {
+                "name": "Ljublj"
+            },
+            "node2": {
+                "name": "Kovevj"
+            }
+        },
+        {
+            "node1": {
+                "name": "Ljublj"
+            },
+            "node2": {
+                "name": "Kamnik"
+            }
+        },
+        {
+            "node1": {
+                "name": "Ljublj"
+            },
+            "node2": {
+                "name": "Koper"
+            }
+        },
+        {
+            "node1": {
+                "name": "Ljublj"
+            },
+            "node2": {
+                "name": "Maribo"
+            }
+        },
+        {
+            "node1": {
+                "name": "Tolmin"
+            },
+            "node2": {
+                "name": "NovaGo"
+            }
+        },
+        {
+            "node1": {
+                "name": "NovaGo"
+            },
+            "node2": {
+                "name": "Ajdovs"
+            }
+        },
+        {
+            "node1": {
+                "name": "Portor"
+            },
+            "node2": {
+                "name": "Divaca"
+            }
+        },
+        {
+            "node1": {
+                "name": "Portor"
+            },
+            "node2": {
+                "name": "Izola"
+            }
+        },
+        {
+            "node1": {
+                "name": "Gornja"
+            },
+            "node2": {
+                "name": "Radenc"
+            }
+        },
+        {
+            "node1": {
+                "name": "Gornja"
+            },
+            "node2": {
+                "name": "Maribo"
+            }
+        },
+        {
+            "node1": {
+                "name": "Radenc"
+            },
+            "node2": {
+                "name": "Murska"
+            }
+        },
+        {
+            "node1": {
+                "name": "Rogasj"
+            },
+            "node2": {
+                "name": "Ptuj"
+            }
+        },
+        {
+            "node1": {
+                "name": "Senoze"
+            },
+            "node2": {
+                "name": "Sezana"
+            }
+        },
+        {
+            "node1": {
+                "name": "Senoze"
+            },
+            "node2": {
+                "name": "Divaca"
+            }
+        },
+        {
+            "node1": {
+                "name": "Senoze"
+            },
+            "node2": {
+                "name": "Postoj"
+            }
+        },
+        {
+            "node1": {
+                "name": "Divaca"
+            },
+            "node2": {
+                "name": "Ajdovs"
+            }
+        },
+        {
+            "node1": {
+                "name": "Divaca"
+            },
+            "node2": {
+                "name": "Koper"
+            }
+        },
+        {
+            "node1": {
+                "name": "Izola"
+            },
+            "node2": {
+                "name": "Koper"
+            }
+        },
+        {
+            "node1": {
+                "name": "Sloven"
+            },
+            "node2": {
+                "name": "Dravog"
+            }
+        },
+        {
+            "node1": {
+                "name": "Sloven"
+            },
+            "node2": {
+                "name": "Velenj"
+            }
+        },
+        {
+            "node1": {
+                "name": "Velenj"
+            },
+            "node2": {
+                "name": "Dravog"
+            }
+        },
+        {
+            "node1": {
+                "name": "Murska"
+            },
+            "node2": {
+                "name": "Ljutom"
+            }
+        },
+        {
+            "node1": {
+                "name": "Ljutom"
+            },
+            "node2": {
+                "name": "Ormoz"
+            }
+        },
+        {
+            "node1": {
+                "name": "Ormoz"
+            },
+            "node2": {
+                "name": "Ptuj"
+            }
+        },
+        {
+            "node1": {
+                "name": "Ptuj"
+            },
+            "node2": {
+                "name": "Maribo"
+            }
+        },
+        {
+            "node1": {
+                "name": "Maribo"
+            },
+            "node2": {
+                "name": "Dravog"
+            }
+        },
+        {
+            "node1": {
+                "name": "Maribo"
+            },
+            "node2": {
+                "name": "SlovenID31"
+            }
+        },
+        {
+            "node1": {
+                "name": "Dravog"
+            },
+            "node2": {
+                "name": "Ravnen"
+            }
+        }
+    ]
+}
