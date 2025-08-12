@@ -62,9 +62,34 @@ def classify_intents_protocol(intents):
     return ospf_intents, bgp_intents
 
 
+import argparse
+
 def main():
+    parser = argparse.ArgumentParser(description="PeaceMaker - 意图冲突分析与解决工具")
+    parser.add_argument(
+        '--data-file',
+        type=str,
+        default='input/data_bgp_20.json',
+        help='包含网络配置和意图的输入JSON文件路径'
+    )
+    parser.add_argument(
+        '--log-dir',
+        type=str,
+        default='.',
+        help='存放日志文件的目录'
+    )
+    parser.add_argument(
+        '--config-path',
+        type=str,
+        default='NetworkDetection/local_configs.json',
+        help='为NetworkDetection模块生成的配置文件路径'
+    )
+    args = parser.parse_args()
+
+    # --- 日志设置 ---
     timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
-    log_filename = f"/Users/leeyoma/code/intent_conflict/experiment/peaceMaker_2/peaceMaker_detailed_log_{timestamp}.txt"
+    os.makedirs(args.log_dir, exist_ok=True)
+    log_filename = os.path.join(args.log_dir, f"peaceMaker_detailed_log_{timestamp}.txt")
     
     original_stdout = sys.stdout
     original_stderr = sys.stderr
@@ -87,13 +112,13 @@ def main():
         print(f"=== peaceMaker 详细运行日志 ===")
         print(f"开始时间: {datetime.datetime.now()}")
         print(f"日志文件: {log_filename}")
+        print(f"命令行参数: {args}")
         print("=" * 50)
         
         try:
-            data_file = '/Users/leeyoma/code/intent_conflict/experiment/peaceMaker_2/input/data_bgp_20.json'
-            print(f"加载数据文件: {data_file}")
+            print(f"加载数据文件: {args.data_file}")
             
-            intents, router_configs = load_data_test_file(data_file)
+            intents, router_configs = load_data_test_file(args.data_file)
             print(f"数据文件加载成功")
             print(f"意图数量: {len(intents)}")
             print(f"路由器配置数量: {len(router_configs)}")
@@ -110,17 +135,6 @@ def main():
                 else:
                     print("警告: 没有检测到网络链接！")
 
-            print("\n更新NetworkDetection配置...")
-            config_data = {
-                "intents": {},
-                "configs": router_configs 
-            }
-            
-            config_path = '/Users/leeyoma/code/intent_conflict/experiment/peaceMaker_2/NetworkDetection/local_configs.json'
-            with open(config_path, 'w') as f:
-                json.dump(config_data, f, indent=2)
-            print(f"NetworkDetection配置已更新: {config_path}")
-            
             print("\n分类意图协议...")
             OSPF_intents, BGP_intents = classify_intents_protocol(intents)
             print(f"OSPF意图数: {len(OSPF_intents)}")
@@ -136,7 +150,12 @@ def main():
                 "topology": topology
             }
             
-            ospf_solver = OSPF_resolver(network_data)
+            config_data = {
+                "intents": intents,
+                "configs": router_configs
+            }
+
+            ospf_solver = OSPF_resolver(network_data, config_data)
             print("求解器创建完成")
 
             if OSPF_intents:
@@ -155,9 +174,13 @@ def main():
                         pri_intents['priority1'][iid] = it
                     else:
                         pri_intents['priority2'][iid] = it
+                config_data = {
+                    "intents": intents,
+                    "configs": router_configs
+                }
                 resolver = Resolver(pri_intents, { 'topology': topology })
                 t1 = detector_T1()
-                t2 = detector_T2()
+                t2 = detector_T2(config_data)
                 _ = resolver.analyze(t1, t2)
                 print("BGP处理完成")
                 

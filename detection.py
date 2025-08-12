@@ -113,20 +113,29 @@ def k_shortest_paths(G, source, target, k):
     # print('k_paths', k_paths)
     return k_paths
 
-def get_path_expr(paths, var_dict, var_num, variables, constraints):
-    paths_var = []
+def get_path_expr(paths, variables, var_dict):
+    """
+    Constructs a list of Z3 expressions representing the costs of given paths.
+    This version is eval-free.
+    """
+    paths_exprs = []
     for path in paths:
-        key = f'{path[0]}_to_{path[1]}'
-        var = var_dict[key]
-        path_var = var
+        cost_expr = None
+        for i in range(len(path) - 1):
+            u, v = path[i], path[i + 1]
+            # The variable name is determined by the var_dict mapping keys to simple 'xN' names
+            key = f'{u}_to_{v}'
+            var_name = var_dict.get(key)
+            if var_name is None:
+                # This case should ideally not happen if all variables are pre-created
+                cost_expr = None
+                break
 
-        for i in range(1, len(path) - 1):
-            key = f'{path[i]}_to_{path[i + 1]}'
-            var = var_dict[key]
-            # print('var', var, path_var)
-            path_var = path_var + ' + ' + var
-        paths_var.append(path_var)
-    return paths_var, var_dict, var_num, variables, constraints
+            z3_var = variables[var_name]
+            cost_expr = z3_var if cost_expr is None else cost_expr + z3_var
+
+        paths_exprs.append(cost_expr)
+    return paths_exprs
 
 def isexistPrefer(intents):
     prefer_intents = {}
@@ -141,7 +150,6 @@ def detect_ospf(intents, topology, previous_solver, intent_constraints, all_inte
     for edge in topology['links']:
         node1 = edge['node1']['name']
         node2 = edge['node2']['name']
-        # print('edge', edge, node1, node2)
         graph.add_edge(node1, node2, weight=1)
         graph.add_edge(node2, node1, weight=1)
 
@@ -150,36 +158,43 @@ def detect_ospf(intents, topology, previous_solver, intent_constraints, all_inte
     var_dict = {}
     variables = {}
     var_num = 0
-
     all_intent_type = None
-
     intent_infos = {}
 
     # define a var for each edge
-    # print('initial edges', graph.edges)
     for u, v in graph.edges():
         key = f'{u}_to_{v}'
         var_num += 1
-        var = f'x{var_num}'
-        var_dict[key] = var
-        variables[var] = Int(var)
-        var_cons = f'{var} > 0'
-        z3_expr = eval(var_cons, {}, variables)  # 将变量名替换为 Z3 变量
-        constraints.append(z3_expr)
+        var_name = f'x{var_num}'
+        var_dict[key] = var_name
+        z3_var = Int(var_name)
+        variables[var_name] = z3_var
+        constraints.append(z3_var > 0)
 
         key = f'{v}_to_{u}'
         var_num += 1
-        var = f'x{var_num}'
-        var_dict[key] = var
-        variables[var] = Int(var)
-        var_cons = f'{var} > 0'
-        z3_expr = eval(var_cons, {}, variables)  # 将变量名替换为 Z3 变量
-        constraints.append(z3_expr)
-
-    # print('var_dict', var_dict)
+        var_name = f'x{var_num}'
+        var_dict[key] = var_name
+        z3_var = Int(var_name)
+        variables[var_name] = z3_var
+        constraints.append(z3_var > 0)
 
     for intent_id, intent in intents.items():
         intent_infos[intent_id] = {}
+
+        # Helper to create a Z3 expression for a path's cost
+        def get_path_cost_expr(path):
+            cost_expr = None
+            for i in range(len(path) - 1):
+                u, v = path[i], path[i+1]
+                key = f'{u}_to_{v}'
+                var_name = var_dict.get(key)
+                if var_name is None: return None
+
+                z3_var = variables[var_name]
+                cost_expr = z3_var if cost_expr is None else cost_expr + z3_var
+            return cost_expr
+
         if intent[1] == 'path_preference':
             all_intent_type = 'path_preference'
             intent_infos[intent_id]['constrant_path'] = intent[5]
@@ -187,38 +202,17 @@ def detect_ospf(intents, topology, previous_solver, intent_constraints, all_inte
             intent_infos[intent_id]['primary_path'] = intent[4]
             paths = [intent[4], intent[5]]
             intent_infos[intent_id]['paths'] = paths
-            path_vars = []
-            for path in paths:
-                key = f'{path[0]}_to_{path[1]}'
-                var = var_dict[key]
-                path_var = var
 
-                for i in range(1, len(path) - 1):
-                    key = f'{path[i]}_to_{path[i + 1]}'
-                    var = var_dict[key]
-                    # print('var', var, path_var)
-                    path_var = path_var + ' + ' + var
-                # print('final path_var', path_var)
-                path_vars.append(path_var)
-            # print('path_vars', path_vars)
-            intent_infos[intent_id]['constraint_path_cons'] = path_vars[1]
-            intent_infos[intent_id]['primary_path_cons'] = path_vars[0]
-            preference_cons = f'{path_vars[0]} < {path_vars[1]}'
-            # intent_infos[f'intent{k}']['intent_cons'] = preference_cons
-            # print('preference_cons', preference_cons)
-            # print('vars', variables)
-            z3_expr = eval(preference_cons, {}, variables)  # 将变量名替换为 Z3 变量
-            # z3.set_param('pp.max_lines', 1000)
-            z3_expr = simplify(z3_expr)
-            # print('z3_expr', z3_expr)
+            path_cost_exprs = [get_path_cost_expr(p) for p in paths]
 
-            constraints.append(z3_expr)
-            if intent_id not in intent_constraints:
-                intent_constraints[intent_id] = [z3_expr]
-            else:
-                if z3_expr not in intent_constraints[intent_id]:
-                    intent_constraints[intent_id].append(z3_expr)
-
+            if all(p is not None for p in path_cost_exprs):
+                intent_infos[intent_id]['constraint_path_cons'] = path_cost_exprs[1]
+                intent_infos[intent_id]['primary_path_cons'] = path_cost_exprs[0]
+                z3_expr = simplify(path_cost_exprs[0] < path_cost_exprs[1])
+                constraints.append(z3_expr)
+                if intent_id not in intent_constraints:
+                    intent_constraints[intent_id] = []
+                intent_constraints[intent_id].append(z3_expr)
 
         elif intent[1] == 'ECMP':
             all_intent_type = 'ECMP'
@@ -226,292 +220,162 @@ def detect_ospf(intents, topology, previous_solver, intent_constraints, all_inte
             intent_infos[intent_id]['constrant_path'] = paths[0]
             intent_infos[intent_id]['shortest_path'] = paths
             intent_infos[intent_id]['paths'] = paths
-            path_vars = []
-            for path in paths:
-                key = f'{path[0]}_to_{path[1]}'
-                var = var_dict[key]
-                path_var = var
 
-                for i in range(1, len(path) - 1):
-                    key = f'{path[i]}_to_{path[i + 1]}'
-                    var = var_dict[key]
-                    # print('var', var, path_var)
-                    path_var = path_var + ' + ' + var
-                # print('final path_var', path_var)
-                path_vars.append(path_var)
-            # print('path_vars', path_vars)
-            intent_infos[intent_id]['constraint_path_cons'] = path_vars[0]
-            for j in range(1, len(path_vars)):
-                ecmp_one = f'{path_vars[0]} == {path_vars[j]}'
-                z3_expr = eval(ecmp_one, {}, variables)  # 将变量名替换为 Z3 变量
-                z3_expr = simplify(z3_expr)
-                constraints.append(z3_expr)
-                if intent_id not in intent_constraints:
-                    intent_constraints[intent_id] = [z3_expr]
-                else:
-                    if z3_expr not in intent_constraints[intent_id]:
-                        intent_constraints[intent_id].append(z3_expr)
-        elif intent[1] == 'Any_path' or intent[1] == 'any_path' or intent[1] == 'simple':
+            path_cost_exprs = [get_path_cost_expr(p) for p in paths]
+
+            if all(p is not None for p in path_cost_exprs):
+                intent_infos[intent_id]['constraint_path_cons'] = path_cost_exprs[0]
+                for j in range(1, len(path_cost_exprs)):
+                    z3_expr = simplify(path_cost_exprs[0] == path_cost_exprs[j])
+                    constraints.append(z3_expr)
+                    if intent_id not in intent_constraints:
+                        intent_constraints[intent_id] = []
+                    intent_constraints[intent_id].append(z3_expr)
+
+        elif intent[1] in ['Any_path', 'any_path', 'simple']:
             if intent[1] == 'Any_path':
                 paths = [intent[4], intent[5]]
                 all_intent_type = 'Any_path'
-            elif intent[1] == 'simple':
+            else: # simple
                 paths = [intent[4]]
                 all_intent_type = 'simple'
-            # if not isinstance(intent[4][0], list):
-            #     intent[4] = [intent[4]]
+
+            if not isinstance(paths[0], list):
+                paths = [paths]
 
             intent_infos[intent_id]['constrant_path'] = paths
             intent_infos[intent_id]['shortest_path'] = paths
-
-            #paths = intent[4]
-
             intent_infos[intent_id]['paths'] = paths
-            path_vars = []
+
+            path_cost_exprs = [get_path_cost_expr(p) for p in paths]
+
             intent_infos[intent_id]['relation_path_cons'] = {}
-            # print('paths', paths)
-            for path in paths:
-                key = f'{path[0]}_to_{path[1]}'
-                # print('!!!key', key)
-                var = var_dict[key]
-                path_var = var
+            for path, expr in zip(paths, path_cost_exprs):
+                if expr is not None:
+                    key = '_'.join(path)
+                    intent_infos[intent_id]['relation_path_cons'][key] = expr
 
-                for i in range(1, len(path) - 1):
-                    key = f'{path[i]}_to_{path[i + 1]}'
-                    var = var_dict[key]
-                    # print('var', var, path_var)
-                    path_var = path_var + ' + ' + var
-                # print('final path_var', path_var)
-                key = '_'.join(path)
-                intent_infos[intent_id]['relation_path_cons'][key] = path_var
-                path_vars.append(path_var)
-            # print('path_vars', path_vars)
-            intent_infos[intent_id]['constraint_path_cons'] = path_vars
-            # for j in range(1, len(path_vars)):
-            #     ecmp_one = f'{path_vars[0]} = {path_vars[j]}'
-            #     intent_cons_dcp.append(ecmp_one)
-            #     z3_expr = eval(ecmp_one, {}, variables)  # 将变量名替换为 Z3 变量
-            #
-            #     constraints.append(z3_expr)
-            #     intent_cons.append(z3_expr)
+            intent_infos[intent_id]['constraint_path_cons'] = [p for p in path_cost_exprs if p is not None]
 
-    # print('constraints', constraints)
-    # print('intent cons', intent_constraints)
-    # print('cons_pri', cons_pris)
-
-    # 根据all_intents和intents，计算需要移除的意图removed_intents，并从intent_constrants中找出需要移除意图对应的constraints
     removed_intents = calculateRemovedIntents(all_intents, intents)
     remove_constraints = getConstrants(intent_constraints, removed_intents)
-    check_result, model, current_solver = z3_satisfication(constraints, previous_solver, remove_constraints)  # , var_dict
+    check_result, model, current_solver = z3_satisfication(constraints, previous_solver, remove_constraints)
 
-    # 如果初始检测就是False
     if not check_result:
         return False, current_solver, intent_constraints
 
-    # print('intent constraints', intent_constraints, intent_cons_description)
-
     if all_intent_type in ['ECMP', 'path_preference']:
         tmp_graph = copy.deepcopy(inital_graph)
-        # update graph
-        # print('update graph', model)
-        # print('var_dict', var_dict)
         modified_edge_num = 0
         for x in model:
             weight = model[x]
-            # print('weight', weight, type(weight))
-            # print('variables', variables)
             edge = ''
-            # print('!!!var_dict', var_dict)
             for key, value in var_dict.items():
-                # print('value', type(value), type(x), type(key))
-                # print(key, str(x))
                 if value == str(x):
-                    # print('equal', value, x, key)
                     edge = key
                     break
-            # edge = [key for key, value in variables.items() if value == x]
             if edge == '':
                 continue
             nodes = edge.split('_to_')
-            # print('nodes', nodes, edge)
-            # print('nodes', edge, nodes, nodes[0], nodes[1])
-            # print('all nodes', tmp_graph.edges)
             tmp_graph[nodes[0]][nodes[1]]['weight'] = weight.as_long()
             if weight.as_long() != 1:
                 modified_edge_num += 1
-            # tmp_graph[nodes[1]][nodes[0]]['weight'] = weight.as_long()
-            # print('var', x, 'edge', edge, 'weight', weight)
         graph = tmp_graph
 
-    # print('var_dict', var_dict)
     removed_constraints = []
     loop = 0
     while True:
         loop += 1
         print('loops', loop)
-        # intent_current_paths = {}
         shortest_paths_dict = {}
         for intent_id, intent in intents.items():
-            # print('intent_id', intent_id)
             src = intent[2]
             dst = intent[3]
-            # shortest_path = nx.shortest_path(graph, src, dst, weight='weight')
             unsat_shortest_paths = []
             if intent[1] == 'path_preference':
                 k_num = 2
-                # print('src_des', src, dst)
                 k_shortestPaths = k_shortest_paths(graph, src, dst, k_num)
-                # print('k_shortestPaths', k_shortestPaths, intent_infos[intent_id]['shortest_path'])
                 set1 = {frozenset(sublist) for sublist in k_shortestPaths}
                 set2 = {frozenset(sublist) for sublist in intent_infos[intent_id]['shortest_path']}
-                # print('set1', set1)
-                # print('set2', set2)
                 if set1 == set2:
-                    # print('!!!equal')
-                    # shortest_paths_dict[intent_id] = []
                     continue
                 else:
-                    intersection_paths = [sublist for sublist in k_shortestPaths if
-                                          sublist in intent_infos[intent_id]['shortest_path']]
-                    # print('intersection_paths', intersection_paths)
-                    # temp1 = set1 - intersection_paths
-                    # #temp1 = [list(item) for item in temp1]
-                    # print('temp1', temp1)
-                    unsat_k_paths = []
-                    for item in k_shortestPaths:
-                        if item not in intersection_paths:
-                            unsat_k_paths.append(item)
-                    expr_list1, var_dict, var_num, variables, constraints = get_path_expr(unsat_k_paths, var_dict, var_num, variables, constraints)
-                    # temp2 = set2 - intersection_paths
-                    # print('temp2', temp2)
+                    intersection_paths = [sublist for sublist in k_shortestPaths if sublist in intent_infos[intent_id]['shortest_path']]
+                    unsat_k_paths = [item for item in k_shortestPaths if item not in intersection_paths]
+
+                    expr_list1 = get_path_expr(unsat_k_paths, variables, var_dict)
                     unsat_intent_paths = intent_infos[intent_id]['shortest_path']
-                    # for item in intent_infos[intent_id]['shortest_path']:
-                    #     if item not in intersection_paths:
-                    #         unsat_intent_paths.append(item)
-                    expr_list2, var_dict, var_num, variables, constraints = get_path_expr(unsat_intent_paths, var_dict, var_num, variables,
-                                                        constraints)
-                    # print('unsat_k_paths', unsat_k_paths, unsat_intent_paths)
+                    expr_list2 = get_path_expr(unsat_intent_paths, variables, var_dict)
+
                     for e1 in expr_list2:
+                        if e1 is None: continue
                         for e2 in expr_list1:
-                            cons = f'{e1} < {e2}'
-                            z3_expr = eval(cons, {}, variables)
-                            z3_expr = simplify(z3_expr)
-                            # print('z3_expr', z3_expr)
+                            if e2 is None: continue
+                            z3_expr = simplify(e1 < e2)
                             constraints.append(z3_expr)
                             if intent_id not in intent_constraints:
-                                intent_constraints[intent_id] = [z3_expr]
-                            else:
-                                if z3_expr not in intent_constraints[intent_id]:
-                                    intent_constraints[intent_id].append(z3_expr)
-
-                    shortest_paths_dict[intent_id] = unsat_k_paths
-
-                    # is_subset = all(sublist in intent_infos[intent_id]['shortest_path'] for sublist in k_shortestPaths)
-                    # if is_subset:
-                    #     for short_p in shortest_paths:
-                    #         intent_infos[intent_id]['shortest_path'].remove(short_p)
-
-                shortest_paths = nx.all_shortest_paths(graph, src, dst, weight='weight')
-                shortest_paths = list(shortest_paths)
-                # print('shortest_paths', shortest_paths, intent_infos[intent_id]['shortest_path'])
-                if len(shortest_paths) == 1 and shortest_paths[0] == intent_infos[intent_id]['shortest_path']:
-                    # print('!!!equal')
-                    continue
-                else:
-                    temp_short_paths = []
-                    for short_p in shortest_paths:
-                        if short_p == intent_infos[intent_id]['shortest_path']:
-                            continue
-                        temp_short_paths.append(short_p)
-                    unsat_shortest_paths = temp_short_paths
-                shortest_paths_dict[intent_id] = unsat_shortest_paths
-            elif intent[1] == 'ECMP':
-                shortest_paths = nx.all_shortest_paths(graph, src, dst, weight='weight')
-                shortest_paths = list(shortest_paths)
-                # print(f'{intent_id} shortest_paths', shortest_paths)
-                # print(intent_infos[intent_id]['shortest_path'])
-                is_subset = all(sublist in intent_infos[intent_id]['shortest_path'] for sublist in shortest_paths)
-                # print('----------is_subset', is_subset)
-                if is_subset:
-                    # print('!!!equal')
-                    continue
-                else:
-                    temp_short_paths = []
-                    for short_p in shortest_paths:
-                        if short_p not in intent_infos[intent_id]['shortest_path']:
-                            temp_short_paths.append(short_p)
-                    unsat_shortest_paths = temp_short_paths
-                shortest_paths_dict[intent_id] = unsat_shortest_paths
-            elif intent[1] == 'Any_path' or intent[1] == 'any_path' or intent[1] == 'simple':
-                k_num = 2
-                # print('k_num', k_num)
-                # print('!!!inputgraph', graph.edges(data=True))
-                k_shortestPaths = k_shortest_paths(graph, src, dst, k_num)
-                #print('k_shortestPaths', k_shortestPaths, intent_infos[intent_id]['shortest_path'])
-                set1 = {frozenset(sublist) for sublist in k_shortestPaths}
-                set2 = {frozenset(sublist) for sublist in intent_infos[intent_id]['shortest_path']}
-                # print('set1', set1, set2)
-                if set1 == set2:
-                    # print('!!!equal')
-                    # shortest_paths_dict[intent_id] = []
-                    continue
-                else:
-                    intersection_paths = [sublist for sublist in k_shortestPaths if
-                                          sublist in intent_infos[intent_id]['shortest_path']]
-                    #print('intersection_paths', intersection_paths)
-                    # temp1 = set1 - intersection_paths
-                    # #temp1 = [list(item) for item in temp1]
-                    # print('temp1', temp1)
-                    unsat_k_paths = []
-                    for item in k_shortestPaths:
-                        if item not in intersection_paths:
-                            unsat_k_paths.append(item)
-                    expr_list1, var_dict, var_num, variables, constraints = get_path_expr(unsat_k_paths, var_dict, var_num, variables, constraints)
-                    # temp2 = set2 - intersection_paths
-                    # print('temp2', temp2)
-                    unsat_intent_paths = intent_infos[intent_id]['shortest_path']
-                    # for item in intent_infos[intent_id]['shortest_path']:
-                    #     if item not in intersection_paths:
-                    #         unsat_intent_paths.append(item)
-                    expr_list2, var_dict, var_num, variables, constraints = get_path_expr(unsat_intent_paths, var_dict, var_num, variables,
-                                                        constraints)
-                    #print('unsat_k_paths', unsat_k_paths, unsat_intent_paths)
-                    for e1 in expr_list2:
-                        for e2 in expr_list1:
-                            cons = f'{e1} < {e2}'
-                            z3_expr = eval(cons, {}, variables)
-                            z3_expr = simplify(z3_expr)
-                            #print('z3_expr', z3_expr)
-                            constraints.append(z3_expr)
-                            if intent_id not in intent_constraints:
-                                intent_constraints[intent_id] = [z3_expr]
-                            else:
-                                if z3_expr not in intent_constraints[intent_id]:
-                                    intent_constraints[intent_id].append(z3_expr)
-
-                    shortest_paths_dict[intent_id] = unsat_k_paths
-            if intent[1] == 'ECMP':
-                for shortest_path in unsat_shortest_paths:
-                    key = f'{shortest_path[0]}_to_{shortest_path[1]}'
-                    var = var_dict[key]
-                    path_var = var
-                    for i in range(1, len(shortest_path) - 1):
-                        key = f'{shortest_path[i]}_to_{shortest_path[i + 1]}'
-                        var = var_dict[key]
-                        # print('var', var, path_var)
-                        path_var = path_var + ' + ' + var
-                    # print('path_var', path_var)
-                    satisfied_path_var = intent_infos[intent_id]['constraint_path_cons']
-                    # intent_paths[f'intent{k}']['constraint']
-                    cons = f'{satisfied_path_var} < {path_var}'
-                    z3_expr = eval(cons, {}, variables)
-                    z3_expr = simplify(z3_expr)
-                    if intent_id not in intent_constraints:
-                        intent_constraints[intent_id] = [z3_expr]
-                    else:
-                        if z3_expr not in intent_constraints[intent_id]:
+                                intent_constraints[intent_id] = []
                             intent_constraints[intent_id].append(z3_expr)
-                    constraints.append(z3_expr)
+
+                    shortest_paths_dict[intent_id] = unsat_k_paths
+
+                # This logic seems incomplete compared to the one in detect_flowConflict,
+                # but I will preserve it for now.
+                shortest_paths = nx.all_shortest_paths(graph, src, dst, weight='weight')
+                shortest_paths = list(shortest_paths)
+                if len(shortest_paths) == 1 and shortest_paths[0] == intent_infos[intent_id]['shortest_path']:
+                    continue
+                else:
+                    temp_short_paths = [sp for sp in shortest_paths if sp != intent_infos[intent_id]['shortest_path']]
+                    unsat_shortest_paths = temp_short_paths
+                shortest_paths_dict[intent_id] = unsat_shortest_paths
+
+            elif intent[1] == 'ECMP':
+                shortest_paths = list(nx.all_shortest_paths(graph, src, dst, weight='weight'))
+                is_subset = all(sublist in intent_infos[intent_id]['shortest_path'] for sublist in shortest_paths)
+                if is_subset:
+                    continue
+                else:
+                    unsat_shortest_paths = [sp for sp in shortest_paths if sp not in intent_infos[intent_id]['shortest_path']]
+                shortest_paths_dict[intent_id] = unsat_shortest_paths
+
+            elif intent[1] in ['Any_path', 'any_path', 'simple']:
+                k_num = 2
+                k_shortestPaths = k_shortest_paths(graph, src, dst, k_num)
+                set1 = {frozenset(sublist) for sublist in k_shortestPaths}
+                set2 = {frozenset(sublist) for sublist in intent_infos[intent_id]['shortest_path']}
+                if set1 == set2:
+                    continue
+                else:
+                    intersection_paths = [sublist for sublist in k_shortestPaths if sublist in intent_infos[intent_id]['shortest_path']]
+                    unsat_k_paths = [item for item in k_shortestPaths if item not in intersection_paths]
+
+                    expr_list1 = get_path_expr(unsat_k_paths, variables, var_dict)
+                    unsat_intent_paths = intent_infos[intent_id]['shortest_path']
+                    expr_list2 = get_path_expr(unsat_intent_paths, variables, var_dict)
+
+                    for e1 in expr_list2:
+                        if e1 is None: continue
+                        for e2 in expr_list1:
+                            if e2 is None: continue
+                            z3_expr = simplify(e1 < e2)
+                            constraints.append(z3_expr)
+                            if intent_id not in intent_constraints:
+                                intent_constraints[intent_id] = []
+                            intent_constraints[intent_id].append(z3_expr)
+                    shortest_paths_dict[intent_id] = unsat_k_paths
+
+            if intent[1] == 'ECMP':
+                path_cost_exprs = get_path_expr(unsat_shortest_paths, variables, var_dict)
+                satisfied_path_var = intent_infos[intent_id]['constraint_path_cons']
+                if satisfied_path_var:
+                    for path_expr in path_cost_exprs:
+                        if path_expr is None: continue
+                        z3_expr = simplify(satisfied_path_var < path_expr)
+                        if intent_id not in intent_constraints:
+                            intent_constraints[intent_id] = []
+                        intent_constraints[intent_id].append(z3_expr)
+                        constraints.append(z3_expr)
 
         if len(shortest_paths_dict.keys()) == 0:
             return True, current_solver, intent_constraints

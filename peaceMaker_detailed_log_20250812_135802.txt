@@ -1,0 +1,32 @@
+=== peaceMaker 详细运行日志 ===
+开始时间: 2025-08-12 13:58:02.348734
+日志文件: ./peaceMaker_detailed_log_20250812_135802.txt
+命令行参数: Namespace(data_file='input/data_bgp_20.json', log_dir='.', config_path='NetworkDetection/local_configs.json')
+==================================================
+加载数据文件: input/data_bgp_20.json
+数据文件加载成功
+意图数量: 23
+路由器配置数量: 70
+
+生成网络拓扑...
+从配置中提取到 70 个路由器和 85 个链接
+
+分类意图协议...
+OSPF意图数: 0
+BGP意图数: 23
+
+创建求解器...
+
+!!! 程序执行出错 !!!
+错误信息: detector_T2 requires config_data for initialization.
+详细错误堆栈:
+Traceback (most recent call last):
+  File "/app/main.py", line 153, in main
+    ospf_solver = OSPF_resolver(network_data)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ospf_resolution.py", line 15, in __init__
+    self.dectorT2 = detector_T2()
+                    ^^^^^^^^^^^^^
+  File "/app/detect_networkConflict.py", line 22, in __init__
+    raise ValueError("detector_T2 requires config_data for initialization.")
+ValueError: detector_T2 requires config_data for initialization.
