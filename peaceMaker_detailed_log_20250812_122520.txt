@@ -1,0 +1,1081 @@
+=== peaceMaker 详细运行日志 ===
+开始时间: 2025-08-12 12:25:20.077024
+日志文件: /Users/leeyoma/code/intent_conflict/experiment/peaceMaker_2/peaceMaker_detailed_log_20250812_122520.txt
+==================================================
+加载数据文件: /Users/leeyoma/code/intent_conflict/experiment/peaceMaker_2/input/data_bgp_20.json
+数据文件加载成功
+意图数量: 23
+路由器配置数量: 70
+
+生成网络拓扑...
+从配置中提取到 70 个路由器和 85 个链接
+
+更新NetworkDetection配置...
+NetworkDetection配置已更新: /Users/leeyoma/code/intent_conflict/experiment/peaceMaker_2/NetworkDetection/local_configs.json
+
+分类意图协议...
+OSPF意图数: 0
+BGP意图数: 23
+
+创建求解器...
+[GRAPH] IF Belize.Fa0/0 addr=10.0.24.2/24 network_key=10.0.24.0/24
+[GRAPH] IF Belize.Fa0/1 addr=10.0.46.2/24 network_key=10.0.46.0/24
+[GRAPH] IF Belize.lo0 addr=192.168.4.1/24 network_key=192.168.4.0/24
+[GRAPH] IF Mexico.Fa0/0 addr=10.0.24.1/24 network_key=10.0.24.0/24
+[GRAPH] IF Mexico.Fa0/1 addr=10.0.25.1/24 network_key=10.0.25.0/24
+[GRAPH] IF Mexico.lo0 addr=192.168.21.1/24 network_key=192.168.21.0/24
+[GRAPH] IF NodeID15.Fa0/0 addr=10.0.25.2/24 network_key=10.0.25.0/24
+[GRAPH] IF NodeID15.Fa0/1 addr=10.0.29.1/24 network_key=10.0.29.0/24
+[GRAPH] IF NodeID15.lo0 addr=192.168.27.1/24 network_key=192.168.27.0/24
+[GRAPH] group 10.0.24.0/24: Belize.Fa0/0, Mexico.Fa0/0
+[GRAPH] group 10.0.46.0/24: Belize.Fa0/1, NodeID28.Fa0/0
+[GRAPH] group 10.0.25.0/24: Mexico.Fa0/1, NodeID15.Fa0/0
+[GRAPH] group 10.0.29.0/24: NodeID15.Fa0/1, NodeID26.Fa0/0
+成功初始化完整环路检测器
+求解器创建完成
+
+开始处理23个BGP意图...
+调用通用Resolver.analyze()（BGP 走 MUS/MSS 管线）...
+[GRAPH] IF Belize.Fa0/0 addr=10.0.24.2/24 network_key=10.0.24.0/24
+[GRAPH] IF Belize.Fa0/1 addr=10.0.46.2/24 network_key=10.0.46.0/24
+[GRAPH] IF Belize.lo0 addr=192.168.4.1/24 network_key=192.168.4.0/24
+[GRAPH] IF Mexico.Fa0/0 addr=10.0.24.1/24 network_key=10.0.24.0/24
+[GRAPH] IF Mexico.Fa0/1 addr=10.0.25.1/24 network_key=10.0.25.0/24
+[GRAPH] IF Mexico.lo0 addr=192.168.21.1/24 network_key=192.168.21.0/24
+[GRAPH] IF NodeID15.Fa0/0 addr=10.0.25.2/24 network_key=10.0.25.0/24
+[GRAPH] IF NodeID15.Fa0/1 addr=10.0.29.1/24 network_key=10.0.29.0/24
+[GRAPH] IF NodeID15.lo0 addr=192.168.27.1/24 network_key=192.168.27.0/24
+[GRAPH] group 10.0.24.0/24: Belize.Fa0/0, Mexico.Fa0/0
+[GRAPH] group 10.0.46.0/24: Belize.Fa0/1, NodeID28.Fa0/0
+[GRAPH] group 10.0.25.0/24: Mexico.Fa0/1, NodeID15.Fa0/0
+[GRAPH] group 10.0.29.0/24: NodeID15.Fa0/1, NodeID26.Fa0/0
+成功初始化完整环路检测器
+
+====== 阶段一：独立分析 Priority-1 ======
+Priority-1意图: ['intent4', 'intent5', 'intent6', 'intent7', 'intent11', 'intent12', 'intent13', 'intent14', 'intent18', 'intent19', 'intent20', 'intent21']
+
+[生成意图Z3变量指纹...]
+  Intent 'intent4': 1 个变量
+  Intent 'intent5': 1 个变量
+  Intent 'intent6': 1 个变量
+  Intent 'intent11': 1 个变量
+  Intent 'intent12': 1 个变量
+  Intent 'intent13': 1 个变量
+  Intent 'intent18': 1 个变量
+  Intent 'intent19': 1 个变量
+  Intent 'intent20': 1 个变量
+[完成] 为 9 个意图生成了Z3变量指纹
+
+ [Priority-1] 开始MARCO枚举，意图数量: 12
+[MARCO_OPT] 启用对象池化优化
+当前种子#1: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] (大小: 12)
+种子#1是UNSAT
+ [OBJECT_POOL] 对象池管理器初始化完成
+递归探索: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] (深度: 0)
+进行SAT检查: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+UNSAT，寻找MUS: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+开始分而治之...
+开始分而治之探索: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] (深度: 0)
+      启动智能谱聚类分割...
+    [DEBUG] 种子意图指纹数据:
+      intent4: 1 变量 -> {'sd_path_NodeID69_Martin'}
+      intent5: 1 变量 -> {'sd_path_NodeID69_Martin'}
+      intent6: 1 变量 -> {'sd_path_NodeID9_DominiID55'}
+      intent7: 0 变量 -> set()
+      intent11: 1 变量 -> {'sd_path_StKitt_StVinc'}
+      intent12: 1 变量 -> {'sd_path_StKitt_StVinc'}
+      intent13: 1 变量 -> {'sd_path_NodeID38_StVinc'}
+      intent14: 0 变量 -> set()
+      intent18: 1 变量 -> {'sd_path_NodeID59_Nicara'}
+      intent19: 1 变量 -> {'sd_path_NodeID59_Nicara'}
+      intent20: 1 变量 -> {'sd_path_Surina_Curaca'}
+      intent21: 0 变量 -> set()
+    [DEBUG] Jaccard相似性矩阵:
+      intent4 vs intent4: 1.000
+      intent4 vs intent5: 1.000
+      intent4 vs intent6: 0.000
+      intent4 vs intent7: 0.000
+      intent4 vs intent11: 0.000
+      intent4 vs intent12: 0.000
+      intent4 vs intent13: 0.000
+      intent4 vs intent14: 0.000
+      intent4 vs intent18: 0.000
+      intent4 vs intent19: 0.000
+      intent4 vs intent20: 0.000
+      intent4 vs intent21: 0.000
+      intent5 vs intent5: 1.000
+      intent5 vs intent6: 0.000
+      intent5 vs intent7: 0.000
+      intent5 vs intent11: 0.000
+      intent5 vs intent12: 0.000
+      intent5 vs intent13: 0.000
+      intent5 vs intent14: 0.000
+      intent5 vs intent18: 0.000
+      intent5 vs intent19: 0.000
+      intent5 vs intent20: 0.000
+      intent5 vs intent21: 0.000
+      intent6 vs intent6: 1.000
+      intent6 vs intent7: 0.000
+      intent6 vs intent11: 0.000
+      intent6 vs intent12: 0.000
+      intent6 vs intent13: 0.000
+      intent6 vs intent14: 0.000
+      intent6 vs intent18: 0.000
+      intent6 vs intent19: 0.000
+      intent6 vs intent20: 0.000
+      intent6 vs intent21: 0.000
+      intent7 vs intent7: 1.000
+      intent7 vs intent11: 0.000
+      intent7 vs intent12: 0.000
+      intent7 vs intent13: 0.000
+      intent7 vs intent14: 0.000
+      intent7 vs intent18: 0.000
+      intent7 vs intent19: 0.000
+      intent7 vs intent20: 0.000
+      intent7 vs intent21: 0.000
+      intent11 vs intent11: 1.000
+      intent11 vs intent12: 1.000
+      intent11 vs intent13: 0.000
+      intent11 vs intent14: 0.000
+      intent11 vs intent18: 0.000
+      intent11 vs intent19: 0.000
+      intent11 vs intent20: 0.000
+      intent11 vs intent21: 0.000
+      intent12 vs intent12: 1.000
+      intent12 vs intent13: 0.000
+      intent12 vs intent14: 0.000
+      intent12 vs intent18: 0.000
+      intent12 vs intent19: 0.000
+      intent12 vs intent20: 0.000
+      intent12 vs intent21: 0.000
+      intent13 vs intent13: 1.000
+      intent13 vs intent14: 0.000
+      intent13 vs intent18: 0.000
+      intent13 vs intent19: 0.000
+      intent13 vs intent20: 0.000
+      intent13 vs intent21: 0.000
+      intent14 vs intent14: 1.000
+      intent14 vs intent18: 0.000
+      intent14 vs intent19: 0.000
+      intent14 vs intent20: 0.000
+      intent14 vs intent21: 0.000
+      intent18 vs intent18: 1.000
+      intent18 vs intent19: 1.000
+      intent18 vs intent20: 0.000
+      intent18 vs intent21: 0.000
+      intent19 vs intent19: 1.000
+      intent19 vs intent20: 0.000
+      intent19 vs intent21: 0.000
+      intent20 vs intent20: 1.000
+      intent20 vs intent21: 0.000
+      intent21 vs intent21: 1.000
+    [DEBUG] 谱聚类分割结果:
+      Group A: ['intent4', 'intent5', 'intent6', 'intent7', 'intent12', 'intent13']
+      Group B: ['intent11', 'intent14', 'intent18', 'intent19', 'intent20', 'intent21']
+     智能分割完成: |A|=6, |B|=6
+  谱聚类分割: A=[1, 2, 3, 4, 6, 7] B=[5, 8, 9, 10, 11, 12]
+  谱聚类分割分割: A=[1, 2, 3, 4, 6, 7] B=[5, 8, 9, 10, 11, 12]
+  A是UNSAT, B是UNSAT
+  情况1: A和B都UNSAT，递归处理
+[PERF] 多线程已禁用，使用单线程处理
+ [THREAD_OPT] 使用1个线程处理2个任务
+  [线程安全]递归探索: [1, 2, 3, 4, 6, 7] (深度: 1)
+  进行SAT检查: [1, 2, 3, 4, 6, 7]
+  UNSAT，寻找MUS: [1, 2, 3, 4, 6, 7]
+  开始分而治之...
+[线程安全]开始分而治之探索: [1, 2, 3, 4, 6, 7] (深度: 1)
+      启动智能谱聚类分割...
+    [DEBUG] 种子意图指纹数据:
+      intent4: 1 变量 -> {'sd_path_NodeID69_Martin'}
+      intent5: 1 变量 -> {'sd_path_NodeID69_Martin'}
+      intent6: 1 变量 -> {'sd_path_NodeID9_DominiID55'}
+      intent7: 0 变量 -> set()
+      intent12: 1 变量 -> {'sd_path_StKitt_StVinc'}
+      intent13: 1 变量 -> {'sd_path_NodeID38_StVinc'}
+    [DEBUG] Jaccard相似性矩阵:
+      intent4 vs intent4: 1.000
+      intent4 vs intent5: 1.000
+      intent4 vs intent6: 0.000
+      intent4 vs intent7: 0.000
+      intent4 vs intent12: 0.000
+      intent4 vs intent13: 0.000
+      intent5 vs intent5: 1.000
+      intent5 vs intent6: 0.000
+      intent5 vs intent7: 0.000
+      intent5 vs intent12: 0.000
+      intent5 vs intent13: 0.000
+      intent6 vs intent6: 1.000
+      intent6 vs intent7: 0.000
+      intent6 vs intent12: 0.000
+      intent6 vs intent13: 0.000
+      intent7 vs intent7: 1.000
+      intent7 vs intent12: 0.000
+      intent7 vs intent13: 0.000
+      intent12 vs intent12: 1.000
+      intent12 vs intent13: 0.000
+      intent13 vs intent13: 1.000
+    [DEBUG] 谱聚类分割结果:
+      Group A: ['intent5', 'intent7', 'intent12']
+      Group B: ['intent4', 'intent6', 'intent13']
+     智能分割完成: |A|=3, |B|=3
+  谱聚类分割: A=[2, 4, 6] B=[1, 3, 7]
+    谱聚类分割分割: A=[2, 4, 6] B=[1, 3, 7]
+    A是SAT, B是SAT
+    情况4: A和B都满足，分割点无效
+智能分割导致情况4，使用unsat_core直接生成MUS...
+    开始Z3 unsat_core分析(全局solver): [1, 2, 3, 4, 6, 7]
+    unsat_core收缩效果: 6 -> 2
+      开始删除策略收缩: [1, 2]
+        保留必需元素: intent4
+        保留必需元素: intent5
+      删除策略完成，MUS大小: 2/2
+   最终MUS: [1, 2] (大小: 2)
+ 通过unsat_core找到MUS: 索引[1, 2]→意图['intent4', 'intent5']
+  [线程安全]递归探索: [5, 8, 9, 10, 11, 12] (深度: 1)
+  进行SAT检查: [5, 8, 9, 10, 11, 12]
+ [THREAD_OPT] 任务A完成，找到1个MUS
+  UNSAT，寻找MUS: [5, 8, 9, 10, 11, 12]
+  开始分而治之...
+[线程安全]开始分而治之探索: [5, 8, 9, 10, 11, 12] (深度: 1)
+      启动智能谱聚类分割...
+    [DEBUG] 种子意图指纹数据:
+      intent11: 1 变量 -> {'sd_path_StKitt_StVinc'}
+      intent14: 0 变量 -> set()
+      intent18: 1 变量 -> {'sd_path_NodeID59_Nicara'}
+      intent19: 1 变量 -> {'sd_path_NodeID59_Nicara'}
+      intent20: 1 变量 -> {'sd_path_Surina_Curaca'}
+      intent21: 0 变量 -> set()
+    [DEBUG] Jaccard相似性矩阵:
+      intent11 vs intent11: 1.000
+      intent11 vs intent14: 0.000
+      intent11 vs intent18: 0.000
+      intent11 vs intent19: 0.000
+      intent11 vs intent20: 0.000
+      intent11 vs intent21: 0.000
+      intent14 vs intent14: 1.000
+      intent14 vs intent18: 0.000
+      intent14 vs intent19: 0.000
+      intent14 vs intent20: 0.000
+      intent14 vs intent21: 0.000
+      intent18 vs intent18: 1.000
+      intent18 vs intent19: 1.000
+      intent18 vs intent20: 0.000
+      intent18 vs intent21: 0.000
+      intent19 vs intent19: 1.000
+      intent19 vs intent20: 0.000
+      intent19 vs intent21: 0.000
+      intent20 vs intent20: 1.000
+      intent20 vs intent21: 0.000
+      intent21 vs intent21: 1.000
+    [DEBUG] 谱聚类分割结果:
+      Group A: ['intent14', 'intent19', 'intent20']
+      Group B: ['intent11', 'intent18', 'intent21']
+     智能分割完成: |A|=3, |B|=3
+  谱聚类分割: A=[8, 10, 11] B=[5, 9, 12]
+    谱聚类分割分割: A=[8, 10, 11] B=[5, 9, 12]
+    A是SAT, B是SAT
+    情况4: A和B都满足，分割点无效
+智能分割导致情况4，使用unsat_core直接生成MUS...
+    开始Z3 unsat_core分析(全局solver): [5, 8, 9, 10, 11, 12]
+    unsat_core收缩效果: 6 -> 2
+      开始删除策略收缩: [9, 10]
+        保留必需元素: intent18
+        保留必需元素: intent19
+      删除策略完成，MUS大小: 2/2
+   最终MUS: [9, 10] (大小: 2)
+ 通过unsat_core找到MUS: 索引[9, 10]→意图['intent18', 'intent19']
+ [THREAD_OPT] 任务B完成，找到1个MUS
+ [THREAD_OPT] 所有线程完成，共找到2个MUS
+ [Priority-1] 收集到MUS: 索引[1, 2] → 意图['intent4', 'intent5']
+ [Priority-1] 收集到MUS: 索引[9, 10] → 意图['intent18', 'intent19']
+ 种子#1下发现MUS: ["索引[1, 2]→意图['intent4', 'intent5']", "索引[9, 10]→意图['intent18', 'intent19']"]
+种子#1剪掉的分支: [[1, 2], [9, 10]]
+当前种子#2: [1, 3, 4, 5, 6, 7, 8, 9, 11, 12] (大小: 10)
+种子#2是UNSAT
+递归探索: [1, 3, 4, 5, 6, 7, 8, 9, 11, 12] (深度: 0)
+进行SAT检查: [1, 3, 4, 5, 6, 7, 8, 9, 11, 12]
+UNSAT，寻找MUS: [1, 3, 4, 5, 6, 7, 8, 9, 11, 12]
+开始分而治之...
+开始分而治之探索: [1, 3, 4, 5, 6, 7, 8, 9, 11, 12] (深度: 0)
+      启动智能谱聚类分割...
+    [DEBUG] 种子意图指纹数据:
+      intent4: 1 变量 -> {'sd_path_NodeID69_Martin'}
+      intent6: 1 变量 -> {'sd_path_NodeID9_DominiID55'}
+      intent7: 0 变量 -> set()
+      intent11: 1 变量 -> {'sd_path_StKitt_StVinc'}
+      intent12: 1 变量 -> {'sd_path_StKitt_StVinc'}
+      intent13: 1 变量 -> {'sd_path_NodeID38_StVinc'}
+      intent14: 0 变量 -> set()
+      intent18: 1 变量 -> {'sd_path_NodeID59_Nicara'}
+      intent20: 1 变量 -> {'sd_path_Surina_Curaca'}
+      intent21: 0 变量 -> set()
+    [DEBUG] Jaccard相似性矩阵:
+      intent4 vs intent4: 1.000
+      intent4 vs intent6: 0.000
+      intent4 vs intent7: 0.000
+      intent4 vs intent11: 0.000
+      intent4 vs intent12: 0.000
+      intent4 vs intent13: 0.000
+      intent4 vs intent14: 0.000
+      intent4 vs intent18: 0.000
+      intent4 vs intent20: 0.000
+      intent4 vs intent21: 0.000
+      intent6 vs intent6: 1.000
+      intent6 vs intent7: 0.000
+      intent6 vs intent11: 0.000
+      intent6 vs intent12: 0.000
+      intent6 vs intent13: 0.000
+      intent6 vs intent14: 0.000
+      intent6 vs intent18: 0.000
+      intent6 vs intent20: 0.000
+      intent6 vs intent21: 0.000
+      intent7 vs intent7: 1.000
+      intent7 vs intent11: 0.000
+      intent7 vs intent12: 0.000
+      intent7 vs intent13: 0.000
+      intent7 vs intent14: 0.000
+      intent7 vs intent18: 0.000
+      intent7 vs intent20: 0.000
+      intent7 vs intent21: 0.000
+      intent11 vs intent11: 1.000
+      intent11 vs intent12: 1.000
+      intent11 vs intent13: 0.000
+      intent11 vs intent14: 0.000
+      intent11 vs intent18: 0.000
+      intent11 vs intent20: 0.000
+      intent11 vs intent21: 0.000
+      intent12 vs intent12: 1.000
+      intent12 vs intent13: 0.000
+      intent12 vs intent14: 0.000
+      intent12 vs intent18: 0.000
+      intent12 vs intent20: 0.000
+      intent12 vs intent21: 0.000
+      intent13 vs intent13: 1.000
+      intent13 vs intent14: 0.000
+      intent13 vs intent18: 0.000
+      intent13 vs intent20: 0.000
+      intent13 vs intent21: 0.000
+      intent14 vs intent14: 1.000
+      intent14 vs intent18: 0.000
+      intent14 vs intent20: 0.000
+      intent14 vs intent21: 0.000
+      intent18 vs intent18: 1.000
+      intent18 vs intent20: 0.000
+      intent18 vs intent21: 0.000
+      intent20 vs intent20: 1.000
+      intent20 vs intent21: 0.000
+      intent21 vs intent21: 1.000
+    [DEBUG] 谱聚类分割结果:
+      Group A: ['intent12']
+      Group B: ['intent4', 'intent6', 'intent7', 'intent11', 'intent13', 'intent14', 'intent18', 'intent20', 'intent21']
+     智能分割完成: |A|=1, |B|=9
+  谱聚类分割: A=[6] B=[1, 3, 4, 5, 7, 8, 9, 11, 12]
+  谱聚类分割分割: A=[6] B=[1, 3, 4, 5, 7, 8, 9, 11, 12]
+  A是SAT, B是SAT
+  情况4: A和B都满足，分割点无效
+智能分割导致情况4，使用unsat_core直接生成MUS...
+    开始Z3 unsat_core分析(全局solver): [1, 3, 4, 5, 6, 7, 8, 9, 11, 12]
+    unsat_core收缩效果: 10 -> 2
+      开始删除策略收缩: [5, 6]
+        保留必需元素: intent11
+        保留必需元素: intent12
+      删除策略完成，MUS大小: 2/2
+   最终MUS: [5, 6] (大小: 2)
+ 通过unsat_core找到MUS: 索引[5, 6]→意图['intent11', 'intent12']
+ [Priority-1] 收集到MUS: 索引[5, 6] → 意图['intent11', 'intent12']
+ 种子#2下发现MUS: ["索引[5, 6]→意图['intent11', 'intent12']"]
+种子#2剪掉的分支: [[5, 6]]
+当前种子#3: [2, 3, 4, 5, 7, 8, 9, 11, 12] (大小: 9)
+种子#3是SAT
+ [Priority-1] 收集到MSS: 索引[2, 3, 4, 5, 7, 8, 9, 11, 12] → 意图['intent5', 'intent6', 'intent7', 'intent11', 'intent13', 'intent14', 'intent18', 'intent20', 'intent21']
+当前种子#4: [2, 3, 4, 6, 7, 8, 9, 11, 12] (大小: 9)
+种子#4是SAT
+ [Priority-1] 收集到MSS: 索引[2, 3, 4, 6, 7, 8, 9, 11, 12] → 意图['intent5', 'intent6', 'intent7', 'intent12', 'intent13', 'intent14', 'intent18', 'intent20', 'intent21']
+当前种子#5: [1, 3, 4, 5, 7, 8, 9, 11, 12] (大小: 9)
+种子#5是SAT
+ [Priority-1] 收集到MSS: 索引[1, 3, 4, 5, 7, 8, 9, 11, 12] → 意图['intent4', 'intent6', 'intent7', 'intent11', 'intent13', 'intent14', 'intent18', 'intent20', 'intent21']
+当前种子#6: [1, 3, 4, 6, 7, 8, 9, 11, 12] (大小: 9)
+种子#6是SAT
+ [Priority-1] 收集到MSS: 索引[1, 3, 4, 6, 7, 8, 9, 11, 12] → 意图['intent4', 'intent6', 'intent7', 'intent12', 'intent13', 'intent14', 'intent18', 'intent20', 'intent21']
+当前种子#7: [1, 3, 4, 5, 7, 8, 10, 11, 12] (大小: 9)
+种子#7是SAT
+ [Priority-1] 收集到MSS: 索引[1, 3, 4, 5, 7, 8, 10, 11, 12] → 意图['intent4', 'intent6', 'intent7', 'intent11', 'intent13', 'intent14', 'intent19', 'intent20', 'intent21']
+当前种子#8: [1, 3, 4, 6, 7, 8, 10, 11, 12] (大小: 9)
+种子#8是SAT
+ [Priority-1] 收集到MSS: 索引[1, 3, 4, 6, 7, 8, 10, 11, 12] → 意图['intent4', 'intent6', 'intent7', 'intent12', 'intent13', 'intent14', 'intent19', 'intent20', 'intent21']
+当前种子#9: [2, 3, 4, 6, 7, 8, 10, 11, 12] (大小: 9)
+种子#9是SAT
+ [Priority-1] 收集到MSS: 索引[2, 3, 4, 6, 7, 8, 10, 11, 12] → 意图['intent5', 'intent6', 'intent7', 'intent12', 'intent13', 'intent14', 'intent19', 'intent20', 'intent21']
+当前种子#10: [2, 3, 4, 5, 7, 8, 10, 11, 12] (大小: 9)
+种子#10是SAT
+ [Priority-1] 收集到MSS: 索引[2, 3, 4, 5, 7, 8, 10, 11, 12] → 意图['intent5', 'intent6', 'intent7', 'intent11', 'intent13', 'intent14', 'intent19', 'intent20', 'intent21']
+MARCO枚举完成，总迭代: 11次，发现MUS: 3个
+
+ [OBJECT_POOL] 对象池统计信息:
+   set: {'pool_size': 20, 'created_count': 0, 'reused_count': 0, 'reuse_ratio': 0.0}
+   list: {'pool_size': 20, 'created_count': 0, 'reused_count': 0, 'reuse_ratio': 0.0}
+   dict: {'pool_size': 15, 'created_count': 0, 'reused_count': 0, 'reuse_ratio': 0.0}
+   frozenset_cache: {'cache_size': 6, 'cache_keys': 6}
+ [OBJECT_POOL] 清理了6个frozenset死引用
+  求解统计:
+     - 增量SAT调用: 0
+     - 完整SAT调用: 0
+
+====== 阶段二：独立分析 Priority-2 ======
+Priority-2意图: ['intent1', 'intent2', 'intent3', 'intent8', 'intent9', 'intent10', 'intent15', 'intent16', 'intent17', 'intent22', 'intent23']
+
+[生成意图Z3变量指纹...]
+  Intent 'intent1': 9 个变量
+  Intent 'intent2': 16 个变量
+  Intent 'intent3': 16 个变量
+  Intent 'intent8': 3 个变量
+  Intent 'intent9': 21 个变量
+  Intent 'intent10': 22 个变量
+  Intent 'intent15': 3 个变量
+  Intent 'intent16': 16 个变量
+  Intent 'intent17': 16 个变量
+[完成] 为 9 个意图生成了Z3变量指纹
+
+ [Priority-2] 开始MARCO枚举，意图数量: 11
+[MARCO_OPT] 启用对象池化优化
+当前种子#1: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] (大小: 11)
+种子#1是UNSAT
+递归探索: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] (深度: 0)
+进行SAT检查: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+UNSAT，寻找MUS: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+开始分而治之...
+开始分而治之探索: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] (深度: 0)
+      启动智能谱聚类分割...
+    [DEBUG] 种子意图指纹数据:
+      intent1: 9 变量 -> {'NodeID29_to_NodeID13', 'NodeID44_to_NodeID59', 'NodeID31_to_NodeID44', 'NodeID13_to_NodeID31', 'Cayman_to_NodeID46', 'NodeID17_to_Turksa', 'NodeID59_to_NodeID58', 'NodeID58_to_NodeID17', 'NodeID46_to_NodeID29'}
+      intent2: 16 变量 -> {'edge_w_StMart_Puerto', 'edge_w_Puerto_NodeID56', 'edge_w_Domini_StKitt', 'edge_w_NodeID50_Puerto', 'edge_w_NodeID56_DominiID55', 'edge_w_Martin_Domini', 'Martin_to_Domini', 'Domini_to_StKitt', 'edge_w_Martin_NodeID22', 'edge_w_StKitt_StMart', 'edge_w_StCroi_NodeID50', 'StKitt_to_StMart', 'edge_w_NodeID22_StCroi', 'Puerto_to_NodeID56', 'StMart_to_Puerto', 'NodeID56_to_DominiID55'}
+      intent3: 16 变量 -> {'edge_w_StMart_Puerto', 'edge_w_Puerto_NodeID56', 'edge_w_Domini_StKitt', 'edge_w_NodeID50_Puerto', 'edge_w_NodeID56_DominiID55', 'edge_w_Martin_Domini', 'edge_w_Martin_NodeID22', 'StCroi_to_NodeID50', 'Martin_to_NodeID22', 'edge_w_StKitt_StMart', 'edge_w_StCroi_NodeID50', 'NodeID50_to_Puerto', 'edge_w_NodeID22_StCroi', 'NodeID22_to_StCroi', 'Puerto_to_NodeID56', 'NodeID56_to_DominiID55'}
+      intent8: 3 变量 -> {'StVinc_to_Curaca', 'Curaca_to_Puerto', 'Puerto_to_StMart'}
+      intent9: 21 变量 -> {'Grenad_to_Trinid', 'NodeID34_to_Panama', 'edge_w_NodeID7_NodeID1', 'NodeID1_to_NodeID34', 'Curaca_to_Venezu', 'edge_w_NodeID0_NodeID27', 'edge_w_Curaca_Venezu', 'edge_w_NodeID27_Panama', 'edge_w_Trinid_StVinc', 'Trinid_to_StVinc', 'edge_w_NodeID1_NodeID34', 'NodeID7_to_NodeID1', 'StVinc_to_Curaca', 'edge_w_NodeID1_NodeID0', 'Venezu_to_NodeID7', 'edge_w_Venezu_NodeID7', 'edge_w_StVinc_Curaca', 'edge_w_NodeID34_Panama', 'Panama_to_CostaR', 'edge_w_Grenad_Trinid', 'edge_w_Panama_CostaR'}
+      intent10: 22 变量 -> {'Grenad_to_Trinid', 'NodeID0_to_NodeID27', 'NodeID1_to_NodeID0', 'edge_w_NodeID7_NodeID1', 'edge_w_Panama_CostaR', 'Curaca_to_Venezu', 'NodeID27_to_Panama', 'edge_w_NodeID0_NodeID27', 'edge_w_Curaca_Venezu', 'edge_w_NodeID27_Panama', 'edge_w_Trinid_StVinc', 'Trinid_to_StVinc', 'edge_w_NodeID1_NodeID34', 'StVinc_to_Curaca', 'edge_w_NodeID1_NodeID0', 'Venezu_to_NodeID7', 'edge_w_Venezu_NodeID7', 'edge_w_StVinc_Curaca', 'edge_w_NodeID34_Panama', 'Panama_to_CostaR', 'edge_w_Grenad_Trinid', 'NodeID7_to_NodeID1'}
+      intent15: 3 变量 -> {'NodeID28_to_NodeID67', 'Guatem_to_NodeID28', 'NodeID63_to_Guatem'}
+      intent16: 16 变量 -> {'NodeID8_to_StMart', 'edge_w_StMart_Puerto', 'edge_w_NodeID7_NodeID1', 'NodeID1_to_NodeID34', 'Curaca_to_Venezu', 'Puerto_to_Curaca', 'edge_w_NodeID50_Puerto', 'edge_w_NodeID8_StMart', 'edge_w_Curaca_Venezu', 'NodeID7_to_NodeID1', 'edge_w_Puerto_Curaca', 'Venezu_to_NodeID7', 'edge_w_Venezu_NodeID7', 'edge_w_NodeID8_NodeID50', 'StMart_to_Puerto', 'edge_w_NodeID1_NodeID34'}
+      intent17: 16 变量 -> {'edge_w_StMart_Puerto', 'edge_w_NodeID7_NodeID1', 'NodeID1_to_NodeID34', 'Curaca_to_Venezu', 'Puerto_to_Curaca', 'edge_w_NodeID50_Puerto', 'edge_w_Curaca_Venezu', 'edge_w_NodeID8_StMart', 'NodeID8_to_NodeID50', 'NodeID7_to_NodeID1', 'edge_w_Puerto_Curaca', 'Venezu_to_NodeID7', 'edge_w_Venezu_NodeID7', 'edge_w_NodeID8_NodeID50', 'NodeID50_to_Puerto', 'edge_w_NodeID1_NodeID34'}
+      intent22: 0 变量 -> set()
+      intent23: 0 变量 -> set()
+    [DEBUG] Jaccard相似性矩阵:
+      intent1 vs intent1: 1.000
+      intent1 vs intent2: 0.000
+      intent1 vs intent3: 0.000
+      intent1 vs intent8: 0.000
+      intent1 vs intent9: 0.000
+      intent1 vs intent10: 0.000
+      intent1 vs intent15: 0.000
+      intent1 vs intent16: 0.000
+      intent1 vs intent17: 0.000
+      intent1 vs intent22: 0.000
+      intent1 vs intent23: 0.000
+      intent2 vs intent2: 1.000
+      intent2 vs intent3: 0.600
+      intent2 vs intent8: 0.000
+      intent2 vs intent9: 0.000
+      intent2 vs intent10: 0.000
+      intent2 vs intent15: 0.000
+      intent2 vs intent16: 0.103
+      intent2 vs intent17: 0.067
+      intent2 vs intent22: 0.000
+      intent2 vs intent23: 0.000
+      intent3 vs intent3: 1.000
+      intent3 vs intent8: 0.000
+      intent3 vs intent9: 0.000
+      intent3 vs intent10: 0.000
+      intent3 vs intent15: 0.000
+      intent3 vs intent16: 0.067
+      intent3 vs intent17: 0.103
+      intent3 vs intent22: 0.000
+      intent3 vs intent23: 0.000
+      intent8 vs intent8: 1.000
+      intent8 vs intent9: 0.043
+      intent8 vs intent10: 0.042
+      intent8 vs intent15: 0.000
+      intent8 vs intent16: 0.000
+      intent8 vs intent17: 0.000
+      intent8 vs intent22: 0.000
+      intent8 vs intent23: 0.000
+      intent9 vs intent9: 1.000
+      intent9 vs intent10: 0.792
+      intent9 vs intent15: 0.000
+      intent9 vs intent16: 0.276
+      intent9 vs intent17: 0.276
+      intent9 vs intent22: 0.000
+      intent9 vs intent23: 0.000
+      intent10 vs intent10: 1.000
+      intent10 vs intent15: 0.000
+      intent10 vs intent16: 0.226
+      intent10 vs intent17: 0.226
+      intent10 vs intent22: 0.000
+      intent10 vs intent23: 0.000
+      intent15 vs intent15: 1.000
+      intent15 vs intent16: 0.000
+      intent15 vs intent17: 0.000
+      intent15 vs intent22: 0.000
+      intent15 vs intent23: 0.000
+      intent16 vs intent16: 1.000
+      intent16 vs intent17: 0.778
+      intent16 vs intent22: 0.000
+      intent16 vs intent23: 0.000
+      intent17 vs intent17: 1.000
+      intent17 vs intent22: 0.000
+      intent17 vs intent23: 0.000
+      intent22 vs intent22: 1.000
+      intent22 vs intent23: 0.000
+      intent23 vs intent23: 1.000
+    [DEBUG] 谱聚类分割结果:
+      Group A: ['intent3', 'intent16']
+      Group B: ['intent1', 'intent2', 'intent8', 'intent9', 'intent10', 'intent15', 'intent17', 'intent22', 'intent23']
+     智能分割完成: |A|=2, |B|=9
+  谱聚类分割: A=[3, 8] B=[1, 2, 4, 5, 6, 7, 9, 10, 11]
+  谱聚类分割分割: A=[3, 8] B=[1, 2, 4, 5, 6, 7, 9, 10, 11]
+  A是SAT, B是UNSAT
+  情况2: A满足，B不满足，递归处理B
+  递归探索: [1, 2, 4, 5, 6, 7, 9, 10, 11] (深度: 1)
+  进行SAT检查: [1, 2, 4, 5, 6, 7, 9, 10, 11]
+  UNSAT，寻找MUS: [1, 2, 4, 5, 6, 7, 9, 10, 11]
+  开始分而治之...
+开始分而治之探索: [1, 2, 4, 5, 6, 7, 9, 10, 11] (深度: 1)
+      启动智能谱聚类分割...
+    [DEBUG] 种子意图指纹数据:
+      intent1: 9 变量 -> {'NodeID29_to_NodeID13', 'NodeID44_to_NodeID59', 'NodeID31_to_NodeID44', 'NodeID13_to_NodeID31', 'Cayman_to_NodeID46', 'NodeID17_to_Turksa', 'NodeID59_to_NodeID58', 'NodeID58_to_NodeID17', 'NodeID46_to_NodeID29'}
+      intent2: 16 变量 -> {'edge_w_StMart_Puerto', 'edge_w_Puerto_NodeID56', 'edge_w_Domini_StKitt', 'edge_w_NodeID50_Puerto', 'edge_w_NodeID56_DominiID55', 'edge_w_Martin_Domini', 'Martin_to_Domini', 'Domini_to_StKitt', 'edge_w_Martin_NodeID22', 'edge_w_StKitt_StMart', 'edge_w_StCroi_NodeID50', 'StKitt_to_StMart', 'edge_w_NodeID22_StCroi', 'Puerto_to_NodeID56', 'StMart_to_Puerto', 'NodeID56_to_DominiID55'}
+      intent8: 3 变量 -> {'StVinc_to_Curaca', 'Curaca_to_Puerto', 'Puerto_to_StMart'}
+      intent9: 21 变量 -> {'Grenad_to_Trinid', 'NodeID34_to_Panama', 'edge_w_NodeID7_NodeID1', 'NodeID1_to_NodeID34', 'Curaca_to_Venezu', 'edge_w_NodeID0_NodeID27', 'edge_w_Curaca_Venezu', 'edge_w_NodeID27_Panama', 'edge_w_Trinid_StVinc', 'Trinid_to_StVinc', 'edge_w_NodeID1_NodeID34', 'NodeID7_to_NodeID1', 'StVinc_to_Curaca', 'edge_w_NodeID1_NodeID0', 'Venezu_to_NodeID7', 'edge_w_Venezu_NodeID7', 'edge_w_StVinc_Curaca', 'edge_w_NodeID34_Panama', 'Panama_to_CostaR', 'edge_w_Grenad_Trinid', 'edge_w_Panama_CostaR'}
+      intent10: 22 变量 -> {'Grenad_to_Trinid', 'NodeID0_to_NodeID27', 'NodeID1_to_NodeID0', 'edge_w_NodeID7_NodeID1', 'edge_w_Panama_CostaR', 'Curaca_to_Venezu', 'NodeID27_to_Panama', 'edge_w_NodeID0_NodeID27', 'edge_w_Curaca_Venezu', 'edge_w_NodeID27_Panama', 'edge_w_Trinid_StVinc', 'Trinid_to_StVinc', 'edge_w_NodeID1_NodeID34', 'StVinc_to_Curaca', 'edge_w_NodeID1_NodeID0', 'Venezu_to_NodeID7', 'edge_w_Venezu_NodeID7', 'edge_w_StVinc_Curaca', 'edge_w_NodeID34_Panama', 'Panama_to_CostaR', 'edge_w_Grenad_Trinid', 'NodeID7_to_NodeID1'}
+      intent15: 3 变量 -> {'NodeID28_to_NodeID67', 'Guatem_to_NodeID28', 'NodeID63_to_Guatem'}
+      intent17: 16 变量 -> {'edge_w_StMart_Puerto', 'edge_w_NodeID7_NodeID1', 'NodeID1_to_NodeID34', 'Curaca_to_Venezu', 'Puerto_to_Curaca', 'edge_w_NodeID50_Puerto', 'edge_w_Curaca_Venezu', 'edge_w_NodeID8_StMart', 'NodeID8_to_NodeID50', 'NodeID7_to_NodeID1', 'edge_w_Puerto_Curaca', 'Venezu_to_NodeID7', 'edge_w_Venezu_NodeID7', 'edge_w_NodeID8_NodeID50', 'NodeID50_to_Puerto', 'edge_w_NodeID1_NodeID34'}
+      intent22: 0 变量 -> set()
+      intent23: 0 变量 -> set()
+    [DEBUG] Jaccard相似性矩阵:
+      intent1 vs intent1: 1.000
+      intent1 vs intent2: 0.000
+      intent1 vs intent8: 0.000
+      intent1 vs intent9: 0.000
+      intent1 vs intent10: 0.000
+      intent1 vs intent15: 0.000
+      intent1 vs intent17: 0.000
+      intent1 vs intent22: 0.000
+      intent1 vs intent23: 0.000
+      intent2 vs intent2: 1.000
+      intent2 vs intent8: 0.000
+      intent2 vs intent9: 0.000
+      intent2 vs intent10: 0.000
+      intent2 vs intent15: 0.000
+      intent2 vs intent17: 0.067
+      intent2 vs intent22: 0.000
+      intent2 vs intent23: 0.000
+      intent8 vs intent8: 1.000
+      intent8 vs intent9: 0.043
+      intent8 vs intent10: 0.042
+      intent8 vs intent15: 0.000
+      intent8 vs intent17: 0.000
+      intent8 vs intent22: 0.000
+      intent8 vs intent23: 0.000
+      intent9 vs intent9: 1.000
+      intent9 vs intent10: 0.792
+      intent9 vs intent15: 0.000
+      intent9 vs intent17: 0.276
+      intent9 vs intent22: 0.000
+      intent9 vs intent23: 0.000
+      intent10 vs intent10: 1.000
+      intent10 vs intent15: 0.000
+      intent10 vs intent17: 0.226
+      intent10 vs intent22: 0.000
+      intent10 vs intent23: 0.000
+      intent15 vs intent15: 1.000
+      intent15 vs intent17: 0.000
+      intent15 vs intent22: 0.000
+      intent15 vs intent23: 0.000
+      intent17 vs intent17: 1.000
+      intent17 vs intent22: 0.000
+      intent17 vs intent23: 0.000
+      intent22 vs intent22: 1.000
+      intent22 vs intent23: 0.000
+      intent23 vs intent23: 1.000
+    [DEBUG] 谱聚类分割结果:
+      Group A: ['intent2', 'intent9', 'intent15', 'intent22']
+      Group B: ['intent1', 'intent8', 'intent10', 'intent17', 'intent23']
+     智能分割完成: |A|=4, |B|=5
+  谱聚类分割: A=[2, 5, 7, 10] B=[1, 4, 6, 9, 11]
+    谱聚类分割分割: A=[2, 5, 7, 10] B=[1, 4, 6, 9, 11]
+[DEBUG] Using buildTpg from module=NetworkDetection.build_tpg, file=/Users/leeyoma/code/intent_conflict/experiment/peaceMaker_2/NetworkDetection/build_tpg.py
+[TPG] Router=NodeID15 edges=3 start_none=0 end_none=1
+[TPG] InterEdge: NodeID15->Mexico  NodeID15_Fa0/0_O -> Mexico_Fa0/1_I  acl=False
+[TPG] Router=Belize edges=3 start_none=0 end_none=1
+[TPG] InterEdge: Belize->Mexico  Belize_Fa0/0_O -> Mexico_Fa0/0_I  acl=False
+[TPG] Router=Mexico edges=3 start_none=0 end_none=1
+[TPG] InterEdge: Mexico->Belize  Mexico_Fa0/0_O -> Belize_Fa0/0_I  acl=False
+[TPG] InterEdge: Mexico->NodeID15  Mexico_Fa0/1_O -> NodeID15_Fa0/0_I  acl=False
+[DEBUG] Using buildTpg from module=NetworkDetection.build_tpg, file=/Users/leeyoma/code/intent_conflict/experiment/peaceMaker_2/NetworkDetection/build_tpg.py
+[TPG] Router=NodeID15 edges=3 start_none=0 end_none=1
+[TPG] InterEdge: NodeID15->Mexico  NodeID15_Fa0/0_O -> Mexico_Fa0/1_I  acl=False
+[TPG] Router=Belize edges=3 start_none=0 end_none=1
+[TPG] InterEdge: Belize->Mexico  Belize_Fa0/0_O -> Mexico_Fa0/0_I  acl=False
+[TPG] Router=Mexico edges=3 start_none=0 end_none=1
+[TPG] InterEdge: Mexico->Belize  Mexico_Fa0/0_O -> Belize_Fa0/0_I  acl=False
+[TPG] InterEdge: Mexico->NodeID15  Mexico_Fa0/1_O -> NodeID15_Fa0/0_I  acl=False
+    A是SAT, B是SAT
+    情况4: A和B都满足，分割点无效
+智能分割导致情况4，使用unsat_core直接生成MUS...
+    开始Z3 unsat_core分析(全局solver): [1, 2, 4, 5, 6, 7, 9, 10, 11]
+    unsat_core收缩效果: 9 -> 2
+      开始删除策略收缩: [5, 6]
+        保留必需元素: intent9
+        保留必需元素: intent10
+      删除策略完成，MUS大小: 2/2
+   最终MUS: [5, 6] (大小: 2)
+ 通过unsat_core找到MUS: 索引[5, 6]→意图['intent9', 'intent10']
+ [Priority-2] 收集到MUS: 索引[5, 6] → 意图['intent9', 'intent10']
+ 种子#1下发现MUS: ["索引[5, 6]→意图['intent9', 'intent10']"]
+种子#1剪掉的分支: [[5, 6]]
+当前种子#2: [1, 2, 3, 4, 6, 7, 8, 9, 10, 11] (大小: 10)
+种子#2是UNSAT
+递归探索: [1, 2, 3, 4, 6, 7, 8, 9, 10, 11] (深度: 0)
+进行SAT检查: [1, 2, 3, 4, 6, 7, 8, 9, 10, 11]
+UNSAT，寻找MUS: [1, 2, 3, 4, 6, 7, 8, 9, 10, 11]
+开始分而治之...
+开始分而治之探索: [1, 2, 3, 4, 6, 7, 8, 9, 10, 11] (深度: 0)
+      启动智能谱聚类分割...
+    [DEBUG] 种子意图指纹数据:
+      intent1: 9 变量 -> {'NodeID29_to_NodeID13', 'NodeID44_to_NodeID59', 'NodeID31_to_NodeID44', 'NodeID13_to_NodeID31', 'Cayman_to_NodeID46', 'NodeID17_to_Turksa', 'NodeID59_to_NodeID58', 'NodeID58_to_NodeID17', 'NodeID46_to_NodeID29'}
+      intent2: 16 变量 -> {'edge_w_StMart_Puerto', 'edge_w_Puerto_NodeID56', 'edge_w_Domini_StKitt', 'edge_w_NodeID50_Puerto', 'edge_w_NodeID56_DominiID55', 'edge_w_Martin_Domini', 'Martin_to_Domini', 'Domini_to_StKitt', 'edge_w_Martin_NodeID22', 'edge_w_StKitt_StMart', 'edge_w_StCroi_NodeID50', 'StKitt_to_StMart', 'edge_w_NodeID22_StCroi', 'Puerto_to_NodeID56', 'StMart_to_Puerto', 'NodeID56_to_DominiID55'}
+      intent3: 18 变量 -> {'edge_w_StMart_Puerto', 'edge_w_Puerto_NodeID56', 'edge_w_Domini_StKitt', 'edge_w_NodeID50_Puerto', 'edge_w_NodeID8_StMart', 'edge_w_NodeID56_DominiID55', 'edge_w_Martin_Domini', 'edge_w_Martin_NodeID22', 'StCroi_to_NodeID50', 'Martin_to_NodeID22', 'edge_w_StKitt_StMart', 'edge_w_StCroi_NodeID50', 'NodeID50_to_Puerto', 'edge_w_NodeID22_StCroi', 'edge_w_StCroi_NodeID8', 'NodeID22_to_StCroi', 'Puerto_to_NodeID56', 'NodeID56_to_DominiID55'}
+      intent8: 3 变量 -> {'StVinc_to_Curaca', 'Curaca_to_Puerto', 'Puerto_to_StMart'}
+      intent10: 24 变量 -> {'Grenad_to_Trinid', 'edge_w_NodeID9_CostaR', 'NodeID0_to_NodeID27', 'NodeID1_to_NodeID0', 'edge_w_NodeID7_NodeID1', 'edge_w_Panama_CostaR', 'Curaca_to_Venezu', 'NodeID27_to_Panama', 'edge_w_NodeID0_NodeID27', 'edge_w_Curaca_Venezu', 'edge_w_NodeID27_Panama', 'edge_w_Trinid_StVinc', 'Trinid_to_StVinc', 'edge_w_NodeID1_NodeID34', 'StVinc_to_Curaca', 'edge_w_NodeID1_NodeID0', 'Venezu_to_NodeID7', 'edge_w_Venezu_NodeID7', 'edge_w_StVinc_Curaca', 'edge_w_NodeID34_Panama', 'edge_w_NodeID27_NodeID9', 'Panama_to_CostaR', 'edge_w_Grenad_Trinid', 'NodeID7_to_NodeID1'}
+      intent15: 3 变量 -> {'NodeID28_to_NodeID67', 'Guatem_to_NodeID28', 'NodeID63_to_Guatem'}
+      intent16: 18 变量 -> {'NodeID8_to_StMart', 'edge_w_StMart_Puerto', 'edge_w_NodeID7_NodeID1', 'NodeID1_to_NodeID34', 'Curaca_to_Venezu', 'Puerto_to_Curaca', 'edge_w_NodeID50_Puerto', 'edge_w_NodeID8_StMart', 'edge_w_Curaca_Venezu', 'NodeID7_to_NodeID1', 'edge_w_Puerto_Curaca', 'Venezu_to_NodeID7', 'edge_w_Venezu_NodeID7', 'edge_w_NodeID8_NodeID50', 'edge_w_StCroi_NodeID50', 'edge_w_NodeID8_StCroi', 'StMart_to_Puerto', 'edge_w_NodeID1_NodeID34'}
+      intent17: 18 变量 -> {'edge_w_StMart_Puerto', 'edge_w_NodeID7_NodeID1', 'NodeID1_to_NodeID34', 'Curaca_to_Venezu', 'Puerto_to_Curaca', 'edge_w_NodeID50_Puerto', 'edge_w_Curaca_Venezu', 'edge_w_NodeID8_StMart', 'NodeID8_to_NodeID50', 'NodeID7_to_NodeID1', 'edge_w_Puerto_Curaca', 'Venezu_to_NodeID7', 'edge_w_Venezu_NodeID7', 'edge_w_NodeID8_NodeID50', 'NodeID50_to_Puerto', 'edge_w_StCroi_NodeID50', 'edge_w_NodeID8_StCroi', 'edge_w_NodeID1_NodeID34'}
+      intent22: 0 变量 -> set()
+      intent23: 0 变量 -> set()
+    [DEBUG] Jaccard相似性矩阵:
+      intent1 vs intent1: 1.000
+      intent1 vs intent2: 0.000
+      intent1 vs intent3: 0.000
+      intent1 vs intent8: 0.000
+      intent1 vs intent10: 0.000
+      intent1 vs intent15: 0.000
+      intent1 vs intent16: 0.000
+      intent1 vs intent17: 0.000
+      intent1 vs intent22: 0.000
+      intent1 vs intent23: 0.000
+      intent2 vs intent2: 1.000
+      intent2 vs intent3: 0.545
+      intent2 vs intent8: 0.000
+      intent2 vs intent10: 0.000
+      intent2 vs intent15: 0.000
+      intent2 vs intent16: 0.133
+      intent2 vs intent17: 0.097
+      intent2 vs intent22: 0.000
+      intent2 vs intent23: 0.000
+      intent3 vs intent3: 1.000
+      intent3 vs intent8: 0.000
+      intent3 vs intent10: 0.000
+      intent3 vs intent15: 0.000
+      intent3 vs intent16: 0.125
+      intent3 vs intent17: 0.161
+      intent3 vs intent22: 0.000
+      intent3 vs intent23: 0.000
+      intent8 vs intent8: 1.000
+      intent8 vs intent10: 0.038
+      intent8 vs intent15: 0.000
+      intent8 vs intent16: 0.000
+      intent8 vs intent17: 0.000
+      intent8 vs intent22: 0.000
+      intent8 vs intent23: 0.000
+      intent10 vs intent10: 1.000
+      intent10 vs intent15: 0.000
+      intent10 vs intent16: 0.200
+      intent10 vs intent17: 0.200
+      intent10 vs intent22: 0.000
+      intent10 vs intent23: 0.000
+      intent15 vs intent15: 1.000
+      intent15 vs intent16: 0.000
+      intent15 vs intent17: 0.000
+      intent15 vs intent22: 0.000
+      intent15 vs intent23: 0.000
+      intent16 vs intent16: 1.000
+      intent16 vs intent17: 0.800
+      intent16 vs intent22: 0.000
+      intent16 vs intent23: 0.000
+      intent17 vs intent17: 1.000
+      intent17 vs intent22: 0.000
+      intent17 vs intent23: 0.000
+      intent22 vs intent22: 1.000
+      intent22 vs intent23: 0.000
+      intent23 vs intent23: 1.000
+    [DEBUG] 谱聚类分割结果:
+      Group A: ['intent3', 'intent10', 'intent16']
+      Group B: ['intent1', 'intent2', 'intent8', 'intent15', 'intent17', 'intent22', 'intent23']
+     智能分割完成: |A|=3, |B|=7
+  谱聚类分割: A=[3, 6, 8] B=[1, 2, 4, 7, 9, 10, 11]
+  谱聚类分割分割: A=[3, 6, 8] B=[1, 2, 4, 7, 9, 10, 11]
+  A是SAT, B是UNSAT
+  情况2: A满足，B不满足，递归处理B
+  递归探索: [1, 2, 4, 7, 9, 10, 11] (深度: 1)
+  进行SAT检查: [1, 2, 4, 7, 9, 10, 11]
+  UNSAT，寻找MUS: [1, 2, 4, 7, 9, 10, 11]
+  开始分而治之...
+开始分而治之探索: [1, 2, 4, 7, 9, 10, 11] (深度: 1)
+      启动智能谱聚类分割...
+    [DEBUG] 种子意图指纹数据:
+      intent1: 9 变量 -> {'NodeID29_to_NodeID13', 'NodeID44_to_NodeID59', 'NodeID31_to_NodeID44', 'NodeID13_to_NodeID31', 'Cayman_to_NodeID46', 'NodeID17_to_Turksa', 'NodeID59_to_NodeID58', 'NodeID58_to_NodeID17', 'NodeID46_to_NodeID29'}
+      intent2: 16 变量 -> {'edge_w_StMart_Puerto', 'edge_w_Puerto_NodeID56', 'edge_w_Domini_StKitt', 'edge_w_NodeID50_Puerto', 'edge_w_NodeID56_DominiID55', 'edge_w_Martin_Domini', 'Martin_to_Domini', 'Domini_to_StKitt', 'edge_w_Martin_NodeID22', 'edge_w_StKitt_StMart', 'edge_w_StCroi_NodeID50', 'StKitt_to_StMart', 'edge_w_NodeID22_StCroi', 'Puerto_to_NodeID56', 'StMart_to_Puerto', 'NodeID56_to_DominiID55'}
+      intent8: 3 变量 -> {'StVinc_to_Curaca', 'Curaca_to_Puerto', 'Puerto_to_StMart'}
+      intent15: 3 变量 -> {'NodeID28_to_NodeID67', 'Guatem_to_NodeID28', 'NodeID63_to_Guatem'}
+      intent17: 18 变量 -> {'edge_w_StMart_Puerto', 'edge_w_NodeID7_NodeID1', 'NodeID1_to_NodeID34', 'Curaca_to_Venezu', 'Puerto_to_Curaca', 'edge_w_NodeID50_Puerto', 'edge_w_Curaca_Venezu', 'edge_w_NodeID8_StMart', 'NodeID8_to_NodeID50', 'NodeID7_to_NodeID1', 'edge_w_Puerto_Curaca', 'Venezu_to_NodeID7', 'edge_w_Venezu_NodeID7', 'edge_w_NodeID8_NodeID50', 'NodeID50_to_Puerto', 'edge_w_StCroi_NodeID50', 'edge_w_NodeID8_StCroi', 'edge_w_NodeID1_NodeID34'}
+      intent22: 0 变量 -> set()
+      intent23: 0 变量 -> set()
+    [DEBUG] Jaccard相似性矩阵:
+      intent1 vs intent1: 1.000
+      intent1 vs intent2: 0.000
+      intent1 vs intent8: 0.000
+      intent1 vs intent15: 0.000
+      intent1 vs intent17: 0.000
+      intent1 vs intent22: 0.000
+      intent1 vs intent23: 0.000
+      intent2 vs intent2: 1.000
+      intent2 vs intent8: 0.000
+      intent2 vs intent15: 0.000
+      intent2 vs intent17: 0.097
+      intent2 vs intent22: 0.000
+      intent2 vs intent23: 0.000
+      intent8 vs intent8: 1.000
+      intent8 vs intent15: 0.000
+      intent8 vs intent17: 0.000
+      intent8 vs intent22: 0.000
+      intent8 vs intent23: 0.000
+      intent15 vs intent15: 1.000
+      intent15 vs intent17: 0.000
+      intent15 vs intent22: 0.000
+      intent15 vs intent23: 0.000
+      intent17 vs intent17: 1.000
+      intent17 vs intent22: 0.000
+      intent17 vs intent23: 0.000
+      intent22 vs intent22: 1.000
+      intent22 vs intent23: 0.000
+      intent23 vs intent23: 1.000
+    [DEBUG] 谱聚类分割结果:
+      Group A: ['intent2']
+      Group B: ['intent1', 'intent8', 'intent15', 'intent17', 'intent22', 'intent23']
+     智能分割完成: |A|=1, |B|=6
+  谱聚类分割: A=[2] B=[1, 4, 7, 9, 10, 11]
+    谱聚类分割分割: A=[2] B=[1, 4, 7, 9, 10, 11]
+    A是SAT, B是UNSAT
+    情况2: A满足，B不满足，递归处理B
+    递归探索: [1, 4, 7, 9, 10, 11] (深度: 2)
+    进行SAT检查: [1, 4, 7, 9, 10, 11]
+    UNSAT，寻找MUS: [1, 4, 7, 9, 10, 11]
+    开始分而治之...
+开始分而治之探索: [1, 4, 7, 9, 10, 11] (深度: 2)
+      启动智能谱聚类分割...
+    [DEBUG] 种子意图指纹数据:
+      intent1: 9 变量 -> {'NodeID29_to_NodeID13', 'NodeID44_to_NodeID59', 'NodeID31_to_NodeID44', 'NodeID13_to_NodeID31', 'Cayman_to_NodeID46', 'NodeID17_to_Turksa', 'NodeID59_to_NodeID58', 'NodeID58_to_NodeID17', 'NodeID46_to_NodeID29'}
+      intent8: 3 变量 -> {'StVinc_to_Curaca', 'Curaca_to_Puerto', 'Puerto_to_StMart'}
+      intent15: 3 变量 -> {'NodeID28_to_NodeID67', 'Guatem_to_NodeID28', 'NodeID63_to_Guatem'}
+      intent17: 18 变量 -> {'edge_w_StMart_Puerto', 'edge_w_NodeID7_NodeID1', 'NodeID1_to_NodeID34', 'Curaca_to_Venezu', 'Puerto_to_Curaca', 'edge_w_NodeID50_Puerto', 'edge_w_Curaca_Venezu', 'edge_w_NodeID8_StMart', 'NodeID8_to_NodeID50', 'NodeID7_to_NodeID1', 'edge_w_Puerto_Curaca', 'Venezu_to_NodeID7', 'edge_w_Venezu_NodeID7', 'edge_w_NodeID8_NodeID50', 'NodeID50_to_Puerto', 'edge_w_StCroi_NodeID50', 'edge_w_NodeID8_StCroi', 'edge_w_NodeID1_NodeID34'}
+      intent22: 0 变量 -> set()
+      intent23: 0 变量 -> set()
+    [DEBUG] Jaccard相似性矩阵:
+      intent1 vs intent1: 1.000
+      intent1 vs intent8: 0.000
+      intent1 vs intent15: 0.000
+      intent1 vs intent17: 0.000
+      intent1 vs intent22: 0.000
+      intent1 vs intent23: 0.000
+      intent8 vs intent8: 1.000
+      intent8 vs intent15: 0.000
+      intent8 vs intent17: 0.000
+      intent8 vs intent22: 0.000
+      intent8 vs intent23: 0.000
+      intent15 vs intent15: 1.000
+      intent15 vs intent17: 0.000
+      intent15 vs intent22: 0.000
+      intent15 vs intent23: 0.000
+      intent17 vs intent17: 1.000
+      intent17 vs intent22: 0.000
+      intent17 vs intent23: 0.000
+      intent22 vs intent22: 1.000
+      intent22 vs intent23: 0.000
+      intent23 vs intent23: 1.000
+    [DEBUG] 谱聚类分割结果:
+      Group A: ['intent1', 'intent15', 'intent23']
+      Group B: ['intent8', 'intent17', 'intent22']
+     智能分割完成: |A|=3, |B|=3
+  谱聚类分割: A=[1, 7, 11] B=[4, 9, 10]
+      谱聚类分割分割: A=[1, 7, 11] B=[4, 9, 10]
+      A是SAT, B是SAT
+      情况4: A和B都满足，分割点无效
+智能分割导致情况4，使用unsat_core直接生成MUS...
+    开始Z3 unsat_core分析(全局solver): [1, 4, 7, 9, 10, 11]
+    全局unsat_core为空，回退删除收缩
+      开始删除策略收缩: [1, 4, 7, 9, 10, 11]
+        删除非必需元素: intent1
+        删除非必需元素: intent8
+        删除非必需元素: intent15
+   - 流层面检查结果:  SAT
+        删除非必需元素: intent17
+   - 流层面检查结果:  SAT
+        保留必需元素: intent22
+   - 流层面检查结果:  SAT
+        保留必需元素: intent23
+      删除策略完成，MUS大小: 2/6
+ 通过unsat_core找到MUS: 索引[10, 11]→意图['intent22', 'intent23']
+ [Priority-2] 收集到MUS: 索引[10, 11] → 意图['intent22', 'intent23']
+ 种子#2下发现MUS: ["索引[10, 11]→意图['intent22', 'intent23']"]
+种子#2剪掉的分支: [[10, 11]]
+当前种子#3: [1, 2, 3, 4, 5, 7, 8, 9, 10] (大小: 9)
+种子#3是UNSAT
+递归探索: [1, 2, 3, 4, 5, 7, 8, 9, 10] (深度: 0)
+进行SAT检查: [1, 2, 3, 4, 5, 7, 8, 9, 10]
+UNSAT，寻找MUS: [1, 2, 3, 4, 5, 7, 8, 9, 10]
+开始分而治之...
+开始分而治之探索: [1, 2, 3, 4, 5, 7, 8, 9, 10] (深度: 0)
+      启动智能谱聚类分割...
+    [DEBUG] 种子意图指纹数据:
+      intent1: 9 变量 -> {'NodeID29_to_NodeID13', 'NodeID44_to_NodeID59', 'NodeID31_to_NodeID44', 'NodeID13_to_NodeID31', 'Cayman_to_NodeID46', 'NodeID17_to_Turksa', 'NodeID59_to_NodeID58', 'NodeID58_to_NodeID17', 'NodeID46_to_NodeID29'}
+      intent2: 16 变量 -> {'edge_w_StMart_Puerto', 'edge_w_Puerto_NodeID56', 'edge_w_Domini_StKitt', 'edge_w_NodeID50_Puerto', 'edge_w_NodeID56_DominiID55', 'edge_w_Martin_Domini', 'Martin_to_Domini', 'Domini_to_StKitt', 'edge_w_Martin_NodeID22', 'edge_w_StKitt_StMart', 'edge_w_StCroi_NodeID50', 'StKitt_to_StMart', 'edge_w_NodeID22_StCroi', 'Puerto_to_NodeID56', 'StMart_to_Puerto', 'NodeID56_to_DominiID55'}
+      intent3: 18 变量 -> {'edge_w_StMart_Puerto', 'edge_w_Puerto_NodeID56', 'edge_w_Domini_StKitt', 'edge_w_NodeID50_Puerto', 'edge_w_NodeID8_StMart', 'edge_w_NodeID56_DominiID55', 'edge_w_Martin_Domini', 'edge_w_Martin_NodeID22', 'StCroi_to_NodeID50', 'Martin_to_NodeID22', 'edge_w_StKitt_StMart', 'edge_w_StCroi_NodeID50', 'NodeID50_to_Puerto', 'edge_w_NodeID22_StCroi', 'edge_w_StCroi_NodeID8', 'NodeID22_to_StCroi', 'Puerto_to_NodeID56', 'NodeID56_to_DominiID55'}
+      intent8: 3 变量 -> {'StVinc_to_Curaca', 'Curaca_to_Puerto', 'Puerto_to_StMart'}
+      intent9: 23 变量 -> {'Grenad_to_Trinid', 'edge_w_NodeID9_CostaR', 'NodeID34_to_Panama', 'edge_w_NodeID7_NodeID1', 'NodeID1_to_NodeID34', 'Curaca_to_Venezu', 'edge_w_NodeID0_NodeID27', 'edge_w_Curaca_Venezu', 'edge_w_NodeID27_Panama', 'edge_w_Trinid_StVinc', 'Trinid_to_StVinc', 'edge_w_NodeID1_NodeID34', 'NodeID7_to_NodeID1', 'StVinc_to_Curaca', 'edge_w_NodeID1_NodeID0', 'Venezu_to_NodeID7', 'edge_w_Venezu_NodeID7', 'edge_w_StVinc_Curaca', 'edge_w_NodeID34_Panama', 'edge_w_NodeID27_NodeID9', 'Panama_to_CostaR', 'edge_w_Grenad_Trinid', 'edge_w_Panama_CostaR'}
+      intent15: 3 变量 -> {'NodeID28_to_NodeID67', 'Guatem_to_NodeID28', 'NodeID63_to_Guatem'}
+      intent16: 18 变量 -> {'NodeID8_to_StMart', 'edge_w_StMart_Puerto', 'edge_w_NodeID7_NodeID1', 'NodeID1_to_NodeID34', 'Curaca_to_Venezu', 'Puerto_to_Curaca', 'edge_w_NodeID50_Puerto', 'edge_w_NodeID8_StMart', 'edge_w_Curaca_Venezu', 'NodeID7_to_NodeID1', 'edge_w_Puerto_Curaca', 'Venezu_to_NodeID7', 'edge_w_Venezu_NodeID7', 'edge_w_NodeID8_NodeID50', 'edge_w_StCroi_NodeID50', 'edge_w_NodeID8_StCroi', 'StMart_to_Puerto', 'edge_w_NodeID1_NodeID34'}
+      intent17: 18 变量 -> {'edge_w_StMart_Puerto', 'edge_w_NodeID7_NodeID1', 'NodeID1_to_NodeID34', 'Curaca_to_Venezu', 'Puerto_to_Curaca', 'edge_w_NodeID50_Puerto', 'edge_w_Curaca_Venezu', 'edge_w_NodeID8_StMart', 'NodeID8_to_NodeID50', 'NodeID7_to_NodeID1', 'edge_w_Puerto_Curaca', 'Venezu_to_NodeID7', 'edge_w_Venezu_NodeID7', 'edge_w_NodeID8_NodeID50', 'NodeID50_to_Puerto', 'edge_w_StCroi_NodeID50', 'edge_w_NodeID8_StCroi', 'edge_w_NodeID1_NodeID34'}
+      intent22: 0 变量 -> set()
+    [DEBUG] Jaccard相似性矩阵:
+      intent1 vs intent1: 1.000
+      intent1 vs intent2: 0.000
+      intent1 vs intent3: 0.000
+      intent1 vs intent8: 0.000
+      intent1 vs intent9: 0.000
+      intent1 vs intent15: 0.000
+      intent1 vs intent16: 0.000
+      intent1 vs intent17: 0.000
+      intent1 vs intent22: 0.000
+      intent2 vs intent2: 1.000
+      intent2 vs intent3: 0.545
+      intent2 vs intent8: 0.000
+      intent2 vs intent9: 0.000
+      intent2 vs intent15: 0.000
+      intent2 vs intent16: 0.133
+      intent2 vs intent17: 0.097
+      intent2 vs intent22: 0.000
+      intent3 vs intent3: 1.000
+      intent3 vs intent8: 0.000
+      intent3 vs intent9: 0.000
+      intent3 vs intent15: 0.000
+      intent3 vs intent16: 0.125
+      intent3 vs intent17: 0.161
+      intent3 vs intent22: 0.000
+      intent8 vs intent8: 1.000
+      intent8 vs intent9: 0.040
+      intent8 vs intent15: 0.000
+      intent8 vs intent16: 0.000
+      intent8 vs intent17: 0.000
+      intent8 vs intent22: 0.000
+      intent9 vs intent9: 1.000
+      intent9 vs intent15: 0.000
+      intent9 vs intent16: 0.242
+      intent9 vs intent17: 0.242
+      intent9 vs intent22: 0.000
+      intent15 vs intent15: 1.000
+      intent15 vs intent16: 0.000
+      intent15 vs intent17: 0.000
+      intent15 vs intent22: 0.000
+      intent16 vs intent16: 1.000
+      intent16 vs intent17: 0.800
+      intent16 vs intent22: 0.000
+      intent17 vs intent17: 1.000
+      intent17 vs intent22: 0.000
+      intent22 vs intent22: 1.000
+    [DEBUG] 谱聚类分割结果:
+      Group A: ['intent2', 'intent8', 'intent17']
+      Group B: ['intent1', 'intent3', 'intent9', 'intent15', 'intent16', 'intent22']
+     智能分割完成: |A|=3, |B|=6
+  谱聚类分割: A=[2, 4, 9] B=[1, 3, 5, 7, 8, 10]
+  谱聚类分割分割: A=[2, 4, 9] B=[1, 3, 5, 7, 8, 10]
+  A是SAT, B是SAT
+  情况4: A和B都满足，分割点无效
+智能分割导致情况4，使用unsat_core直接生成MUS...
+    开始Z3 unsat_core分析(全局solver): [1, 2, 3, 4, 5, 7, 8, 9, 10]
+    unsat_core收缩效果: 9 -> 2
+      开始删除策略收缩: [2, 3]
+        保留必需元素: intent2
+        保留必需元素: intent3
+      删除策略完成，MUS大小: 2/2
+   最终MUS: [2, 3] (大小: 2)
+ 通过unsat_core找到MUS: 索引[2, 3]→意图['intent2', 'intent3']
+ [Priority-2] 收集到MUS: 索引[2, 3] → 意图['intent2', 'intent3']
+ 种子#3下发现MUS: ["索引[2, 3]→意图['intent2', 'intent3']"]
+种子#3剪掉的分支: [[2, 3]]
+当前种子#4: [1, 2, 4, 6, 7, 8, 9, 10] (大小: 8)
+种子#4是UNSAT
+递归探索: [1, 2, 4, 6, 7, 8, 9, 10] (深度: 0)
+进行SAT检查: [1, 2, 4, 6, 7, 8, 9, 10]
+UNSAT，寻找MUS: [1, 2, 4, 6, 7, 8, 9, 10]
+开始分而治之...
+开始分而治之探索: [1, 2, 4, 6, 7, 8, 9, 10] (深度: 0)
+      启动智能谱聚类分割...
+    [DEBUG] 种子意图指纹数据:
+      intent1: 9 变量 -> {'NodeID29_to_NodeID13', 'NodeID44_to_NodeID59', 'NodeID31_to_NodeID44', 'NodeID13_to_NodeID31', 'Cayman_to_NodeID46', 'NodeID17_to_Turksa', 'NodeID59_to_NodeID58', 'NodeID58_to_NodeID17', 'NodeID46_to_NodeID29'}
+      intent2: 16 变量 -> {'edge_w_StMart_Puerto', 'edge_w_Puerto_NodeID56', 'edge_w_Domini_StKitt', 'edge_w_NodeID50_Puerto', 'edge_w_NodeID56_DominiID55', 'edge_w_Martin_Domini', 'Martin_to_Domini', 'Domini_to_StKitt', 'edge_w_Martin_NodeID22', 'edge_w_StKitt_StMart', 'edge_w_StCroi_NodeID50', 'StKitt_to_StMart', 'edge_w_NodeID22_StCroi', 'Puerto_to_NodeID56', 'StMart_to_Puerto', 'NodeID56_to_DominiID55'}
+      intent8: 3 变量 -> {'StVinc_to_Curaca', 'Curaca_to_Puerto', 'Puerto_to_StMart'}
+      intent10: 24 变量 -> {'Grenad_to_Trinid', 'edge_w_NodeID9_CostaR', 'NodeID0_to_NodeID27', 'NodeID1_to_NodeID0', 'edge_w_NodeID7_NodeID1', 'edge_w_Panama_CostaR', 'Curaca_to_Venezu', 'NodeID27_to_Panama', 'edge_w_NodeID0_NodeID27', 'edge_w_Curaca_Venezu', 'edge_w_NodeID27_Panama', 'edge_w_Trinid_StVinc', 'Trinid_to_StVinc', 'edge_w_NodeID1_NodeID34', 'StVinc_to_Curaca', 'edge_w_NodeID1_NodeID0', 'Venezu_to_NodeID7', 'edge_w_Venezu_NodeID7', 'edge_w_StVinc_Curaca', 'edge_w_NodeID34_Panama', 'edge_w_NodeID27_NodeID9', 'Panama_to_CostaR', 'edge_w_Grenad_Trinid', 'NodeID7_to_NodeID1'}
+      intent15: 3 变量 -> {'NodeID28_to_NodeID67', 'Guatem_to_NodeID28', 'NodeID63_to_Guatem'}
+      intent16: 18 变量 -> {'NodeID8_to_StMart', 'edge_w_StMart_Puerto', 'edge_w_NodeID7_NodeID1', 'NodeID1_to_NodeID34', 'Curaca_to_Venezu', 'Puerto_to_Curaca', 'edge_w_NodeID50_Puerto', 'edge_w_NodeID8_StMart', 'edge_w_Curaca_Venezu', 'NodeID7_to_NodeID1', 'edge_w_Puerto_Curaca', 'Venezu_to_NodeID7', 'edge_w_Venezu_NodeID7', 'edge_w_NodeID8_NodeID50', 'edge_w_StCroi_NodeID50', 'edge_w_NodeID8_StCroi', 'StMart_to_Puerto', 'edge_w_NodeID1_NodeID34'}
+      intent17: 18 变量 -> {'edge_w_StMart_Puerto', 'edge_w_NodeID7_NodeID1', 'NodeID1_to_NodeID34', 'Curaca_to_Venezu', 'Puerto_to_Curaca', 'edge_w_NodeID50_Puerto', 'edge_w_Curaca_Venezu', 'edge_w_NodeID8_StMart', 'NodeID8_to_NodeID50', 'NodeID7_to_NodeID1', 'edge_w_Puerto_Curaca', 'Venezu_to_NodeID7', 'edge_w_Venezu_NodeID7', 'edge_w_NodeID8_NodeID50', 'NodeID50_to_Puerto', 'edge_w_StCroi_NodeID50', 'edge_w_NodeID8_StCroi', 'edge_w_NodeID1_NodeID34'}
+      intent22: 0 变量 -> set()
+    [DEBUG] Jaccard相似性矩阵:
+      intent1 vs intent1: 1.000
+      intent1 vs intent2: 0.000
+      intent1 vs intent8: 0.000
+      intent1 vs intent10: 0.000
+      intent1 vs intent15: 0.000
+      intent1 vs intent16: 0.000
+      intent1 vs intent17: 0.000
+      intent1 vs intent22: 0.000
+      intent2 vs intent2: 1.000
+      intent2 vs intent8: 0.000
+      intent2 vs intent10: 0.000
+      intent2 vs intent15: 0.000
+      intent2 vs intent16: 0.133
+      intent2 vs intent17: 0.097
+      intent2 vs intent22: 0.000
+      intent8 vs intent8: 1.000
+      intent8 vs intent10: 0.038
+      intent8 vs intent15: 0.000
+      intent8 vs intent16: 0.000
+      intent8 vs intent17: 0.000
+      intent8 vs intent22: 0.000
+      intent10 vs intent10: 1.000
+      intent10 vs intent15: 0.000
+      intent10 vs intent16: 0.200
+      intent10 vs intent17: 0.200
+      intent10 vs intent22: 0.000
+      intent15 vs intent15: 1.000
+      intent15 vs intent16: 0.000
+      intent15 vs intent17: 0.000
+      intent15 vs intent22: 0.000
+      intent16 vs intent16: 1.000
+      intent16 vs intent17: 0.800
+      intent16 vs intent22: 0.000
+      intent17 vs intent17: 1.000
+      intent17 vs intent22: 0.000
+      intent22 vs intent22: 1.000
+    [DEBUG] 谱聚类分割结果:
+      Group A: ['intent2', 'intent10', 'intent17', 'intent22']
+      Group B: ['intent1', 'intent8', 'intent15', 'intent16']
+     智能分割完成: |A|=4, |B|=4
+  谱聚类分割: A=[2, 6, 9, 10] B=[1, 4, 7, 8]
+  谱聚类分割分割: A=[2, 6, 9, 10] B=[1, 4, 7, 8]
+  A是SAT, B是SAT
+  情况4: A和B都满足，分割点无效
+智能分割导致情况4，使用unsat_core直接生成MUS...
+    开始Z3 unsat_core分析(全局solver): [1, 2, 4, 6, 7, 8, 9, 10]
+    unsat_core收缩效果: 8 -> 2
+      开始删除策略收缩: [8, 9]
+        保留必需元素: intent16
+        保留必需元素: intent17
+      删除策略完成，MUS大小: 2/2
+   最终MUS: [8, 9] (大小: 2)
+ 通过unsat_core找到MUS: 索引[8, 9]→意图['intent16', 'intent17']
+ [Priority-2] 收集到MUS: 索引[8, 9] → 意图['intent16', 'intent17']
+ 种子#4下发现MUS: ["索引[8, 9]→意图['intent16', 'intent17']"]
+种子#4剪掉的分支: [[8, 9]]
+当前种子#5: [1, 2, 4, 6, 7, 8, 11] (大小: 7)
+种子#5是SAT
+ [Priority-2] 收集到MSS: 索引[1, 2, 4, 6, 7, 8, 11] → 意图['intent1', 'intent2', 'intent8', 'intent10', 'intent15', 'intent16', 'intent23']
+当前种子#6: [1, 2, 4, 6, 7, 9, 11] (大小: 7)
+种子#6是SAT
+ [Priority-2] 收集到MSS: 索引[1, 2, 4, 6, 7, 9, 11] → 意图['intent1', 'intent2', 'intent8', 'intent10', 'intent15', 'intent17', 'intent23']
+当前种子#7: [1, 2, 4, 6, 7, 8, 10] (大小: 7)
+种子#7是SAT
+ [Priority-2] 收集到MSS: 索引[1, 2, 4, 6, 7, 8, 10] → 意图['intent1', 'intent2', 'intent8', 'intent10', 'intent15', 'intent16', 'intent22']
+当前种子#8: [1, 2, 4, 6, 7, 9, 10] (大小: 7)
+种子#8是SAT
+ [Priority-2] 收集到MSS: 索引[1, 2, 4, 6, 7, 9, 10] → 意图['intent1', 'intent2', 'intent8', 'intent10', 'intent15', 'intent17', 'intent22']
+当前种子#9: [1, 2, 4, 5, 7, 8, 10] (大小: 7)
+种子#9是SAT
+ [Priority-2] 收集到MSS: 索引[1, 2, 4, 5, 7, 8, 10] → 意图['intent1', 'intent2', 'intent8', 'intent9', 'intent15', 'intent16', 'intent22']
+当前种子#10: [1, 2, 4, 5, 7, 8, 11] (大小: 7)
+种子#10是SAT
+ [Priority-2] 收集到MSS: 索引[1, 2, 4, 5, 7, 8, 11] → 意图['intent1', 'intent2', 'intent8', 'intent9', 'intent15', 'intent16', 'intent23']
+当前种子#11: [1, 2, 4, 5, 7, 9, 10] (大小: 7)
+种子#11是SAT
+ [Priority-2] 收集到MSS: 索引[1, 2, 4, 5, 7, 9, 10] → 意图['intent1', 'intent2', 'intent8', 'intent9', 'intent15', 'intent17', 'intent22']
+当前种子#12: [1, 2, 4, 5, 7, 9, 11] (大小: 7)
+种子#12是SAT
+ [Priority-2] 收集到MSS: 索引[1, 2, 4, 5, 7, 9, 11] → 意图['intent1', 'intent2', 'intent8', 'intent9', 'intent15', 'intent17', 'intent23']
+当前种子#13: [1, 3, 4, 5, 7, 9, 10] (大小: 7)
+种子#13是SAT
+ [Priority-2] 收集到MSS: 索引[1, 3, 4, 5, 7, 9, 10] → 意图['intent1', 'intent3', 'intent8', 'intent9', 'intent15', 'intent17', 'intent22']
+当前种子#14: [1, 3, 4, 6, 7, 9, 10] (大小: 7)
+种子#14是SAT
+ [Priority-2] 收集到MSS: 索引[1, 3, 4, 6, 7, 9, 10] → 意图['intent1', 'intent3', 'intent8', 'intent10', 'intent15', 'intent17', 'intent22']
+当前种子#15: [1, 3, 4, 5, 7, 9, 11] (大小: 7)
+种子#15是SAT
+ [Priority-2] 收集到MSS: 索引[1, 3, 4, 5, 7, 9, 11] → 意图['intent1', 'intent3', 'intent8', 'intent9', 'intent15', 'intent17', 'intent23']
+当前种子#16: [1, 3, 4, 5, 7, 8, 11] (大小: 7)
+种子#16是SAT
+ [Priority-2] 收集到MSS: 索引[1, 3, 4, 5, 7, 8, 11] → 意图['intent1', 'intent3', 'intent8', 'intent9', 'intent15', 'intent16', 'intent23']
+当前种子#17: [1, 3, 4, 5, 7, 8, 10] (大小: 7)
+种子#17是SAT
+ [Priority-2] 收集到MSS: 索引[1, 3, 4, 5, 7, 8, 10] → 意图['intent1', 'intent3', 'intent8', 'intent9', 'intent15', 'intent16', 'intent22']
+当前种子#18: [1, 3, 4, 6, 7, 8, 10] (大小: 7)
+种子#18是SAT
+ [Priority-2] 收集到MSS: 索引[1, 3, 4, 6, 7, 8, 10] → 意图['intent1', 'intent3', 'intent8', 'intent10', 'intent15', 'intent16', 'intent22']
+当前种子#19: [1, 3, 4, 6, 7, 8, 11] (大小: 7)
+种子#19是SAT
+ [Priority-2] 收集到MSS: 索引[1, 3, 4, 6, 7, 8, 11] → 意图['intent1', 'intent3', 'intent8', 'intent10', 'intent15', 'intent16', 'intent23']
+当前种子#20: [1, 3, 4, 6, 7, 9, 11] (大小: 7)
+种子#20是SAT
+ [Priority-2] 收集到MSS: 索引[1, 3, 4, 6, 7, 9, 11] → 意图['intent1', 'intent3', 'intent8', 'intent10', 'intent15', 'intent17', 'intent23']
+MARCO枚举完成，总迭代: 21次，发现MUS: 4个
+
+ [OBJECT_POOL] 对象池统计信息:
+   set: {'pool_size': 20, 'created_count': 0, 'reused_count': 0, 'reuse_ratio': 0.0}
+   list: {'pool_size': 20, 'created_count': 0, 'reused_count': 0, 'reuse_ratio': 0.0}
+   dict: {'pool_size': 15, 'created_count': 0, 'reused_count': 0, 'reuse_ratio': 0.0}
+   frozenset_cache: {'cache_size': 18, 'cache_keys': 18}
+ [OBJECT_POOL] 清理了18个frozenset死引用
+  求解统计:
+     - 增量SAT调用: 0
+     - 完整SAT调用: 0
+P2意图分析完成，发现 4 个MUS和 16 个MSS（最大基数: 7）
+成功找到 16 个可满足的意图组合
+合并后的MUS总数: 7
+找到P1的最佳MSS (大小: 9)，将与 16 个P2 MSS进行组合
+最终生成 16 个全局MSS
+
+—— 最终全局 MUS 列表 ——
+  MUS#1: size=2 intents=['intent4', 'intent5']
+  MUS#2: size=2 intents=['intent18', 'intent19']
+  MUS#3: size=2 intents=['intent11', 'intent12']
+  MUS#4: size=2 intents=['intent9', 'intent10']
+  MUS#5: size=2 intents=['intent22', 'intent23']
+  MUS#6: size=2 intents=['intent2', 'intent3']
+  MUS#7: size=2 intents=['intent16', 'intent17']
+
+—— 最终全局 MSS 列表 ——
+  MSS#1: size=16 intents=['intent18', 'intent14', 'intent21', 'intent5', 'intent2', 'intent23', 'intent20', 'intent7', 'intent15', 'intent13', 'intent10', 'intent6', 'intent8', 'intent1', 'intent16', 'intent11']
+  MSS#2: size=16 intents=['intent18', 'intent14', 'intent21', 'intent5', 'intent2', 'intent17', 'intent20', 'intent7', 'intent15', 'intent13', 'intent10', 'intent6', 'intent23', 'intent8', 'intent1', 'intent11']
+  MSS#3: size=16 intents=['intent18', 'intent14', 'intent21', 'intent5', 'intent2', 'intent20', 'intent7', 'intent15', 'intent13', 'intent10', 'intent6', 'intent8', 'intent1', 'intent22', 'intent16', 'intent11']
+  MSS#4: size=16 intents=['intent18', 'intent14', 'intent21', 'intent5', 'intent2', 'intent17', 'intent20', 'intent7', 'intent15', 'intent13', 'intent10', 'intent6', 'intent8', 'intent1', 'intent22', 'intent11']
+  MSS#5: size=16 intents=['intent18', 'intent14', 'intent21', 'intent5', 'intent2', 'intent20', 'intent7', 'intent15', 'intent13', 'intent8', 'intent6', 'intent1', 'intent9', 'intent22', 'intent16', 'intent11']
+  MSS#6: size=16 intents=['intent18', 'intent14', 'intent21', 'intent5', 'intent2', 'intent23', 'intent20', 'intent7', 'intent15', 'intent13', 'intent8', 'intent6', 'intent1', 'intent9', 'intent16', 'intent11']
+  MSS#7: size=16 intents=['intent18', 'intent14', 'intent21', 'intent5', 'intent2', 'intent17', 'intent20', 'intent7', 'intent15', 'intent13', 'intent8', 'intent6', 'intent1', 'intent9', 'intent22', 'intent11']
+  MSS#8: size=16 intents=['intent18', 'intent14', 'intent21', 'intent5', 'intent2', 'intent17', 'intent20', 'intent7', 'intent15', 'intent13', 'intent23', 'intent6', 'intent8', 'intent1', 'intent9', 'intent11']
+  MSS#9: size=16 intents=['intent18', 'intent14', 'intent21', 'intent5', 'intent17', 'intent20', 'intent7', 'intent15', 'intent13', 'intent3', 'intent6', 'intent8', 'intent1', 'intent9', 'intent22', 'intent11']
+  MSS#10: size=16 intents=['intent18', 'intent14', 'intent21', 'intent5', 'intent17', 'intent20', 'intent7', 'intent15', 'intent13', 'intent3', 'intent6', 'intent10', 'intent8', 'intent1', 'intent22', 'intent11']
+  MSS#11: size=16 intents=['intent18', 'intent14', 'intent21', 'intent5', 'intent17', 'intent20', 'intent7', 'intent15', 'intent13', 'intent3', 'intent6', 'intent23', 'intent8', 'intent1', 'intent9', 'intent11']
+  MSS#12: size=16 intents=['intent18', 'intent14', 'intent21', 'intent5', 'intent23', 'intent20', 'intent7', 'intent15', 'intent13', 'intent3', 'intent6', 'intent8', 'intent1', 'intent9', 'intent16', 'intent11']
+  MSS#13: size=16 intents=['intent18', 'intent14', 'intent21', 'intent5', 'intent20', 'intent7', 'intent15', 'intent13', 'intent3', 'intent6', 'intent8', 'intent1', 'intent9', 'intent22', 'intent16', 'intent11']
+  MSS#14: size=16 intents=['intent18', 'intent14', 'intent21', 'intent5', 'intent20', 'intent7', 'intent15', 'intent13', 'intent3', 'intent6', 'intent10', 'intent8', 'intent1', 'intent22', 'intent16', 'intent11']
+  MSS#15: size=16 intents=['intent18', 'intent14', 'intent21', 'intent5', 'intent23', 'intent20', 'intent7', 'intent15', 'intent13', 'intent3', 'intent6', 'intent10', 'intent8', 'intent1', 'intent16', 'intent11']
+  MSS#16: size=16 intents=['intent18', 'intent14', 'intent21', 'intent5', 'intent17', 'intent20', 'intent7', 'intent15', 'intent13', 'intent3', 'intent6', 'intent10', 'intent23', 'intent8', 'intent1', 'intent11']
+BGP处理完成
+
+=== 程序执行完成 ===
+结束时间: 2025-08-12 12:25:29.660196

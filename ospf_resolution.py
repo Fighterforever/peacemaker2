@@ -9,27 +9,27 @@ from resolution import Resolver
 
 
 class OSPF_resolver:
-    def __init__(self, topology): #, configs
-        self.topology = topology
+    def __init__(self, network_data):
+        self.network_data = network_data
         self.dectorT1 = detector_T1()
         self.dectorT2 = detector_T2()
 
 
     def resolve_allTRGs(self, intents):
-        check_result, _ = self.dectorT1.detectorOSPF.detect_path_selection(intents, self.topology)
+        check_result, _, _ = self.dectorT1.detectorOSPF.detect_path_selection(intents, self.network_data['topology'])
         print('all intents', intents)
         print('allTRGs check result', check_result)
 
     def resolve_sdTRGs(self, intents):
         graph = nx.DiGraph()
-        for edge in self.topology['links']:
+        for edge in self.network_data['topology']['links']:
             node1 = edge['node1']['name']
             node2 = edge['node2']['name']
             # print('edge', edge, node1, node2)
             graph.add_edge(node1, node2, weight=1)
             graph.add_edge(node2, node1, weight=1)
 
-        check_result, _ = self.dectorT1.detectorOSPF.detect_reachability(intents, self.topology)
+        check_result, _ = self.dectorT1.detectorOSPF.detect_reachability(intents, self.network_data['topology'])
         print('sd intents', intents)
         print('sdTRGs check result', check_result)
 
@@ -40,7 +40,7 @@ class OSPF_resolver:
         pri_intents['priority1'] = {}
         pri_intents['priority2'] = {}
         for intent_id, intent in intents.items():
-            if intent[1] in ['path_preference', 'simple', 'Any_path', 'ECMP', 'static']:
+            if intent[1] in ['path_preference', 'simple', 'Any_path', 'ECMP', 'static', 'static_route']:
                 pri_intents['priority2'][intent_id] = intent
             elif intent[1] in ['reachability', 'blocked', 'waypoint']:
                 pri_intents['priority1'][intent_id] = intent
@@ -48,7 +48,7 @@ class OSPF_resolver:
                 pri_intents['priority2'][intent_id] = intent
 
         print('pri_intents', pri_intents)
-        resolver = Resolver(pri_intents, self.topology)
+        resolver = Resolver(pri_intents, self.network_data)
         resolution_results = resolver.analyze(self.dectorT1, self.dectorT2)
         print(json.dumps(resolution_results, indent=4))
 

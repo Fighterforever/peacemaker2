@@ -1,0 +1,22 @@
+{
+  "intents": {
+    "intent1": [
+      "OSPF",
+      "blocked",
+      "USA",
+      "Curaca"
+    ],
+    "intent2": [
+      "OSPF",
+      "reachability",
+      "USA",
+      "Curaca"
+    ],
+    "intent3": [
+      "OSPF",
+      "blocked",
+      "NodeID41",
+      "NodeID31"
+    ]
+  }
+}

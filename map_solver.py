@@ -3,6 +3,13 @@ import array
 
 import minisolvers
 
+# 调试开关
+try:
+    from config_performance import is_debug_enabled as _peacemaker_debug
+    _DEBUG = _peacemaker_debug()
+except Exception:
+    _DEBUG = False
+
 
 class MapSolver(object):
     """The abstract base class for any MapSolver, implementing common utility functions."""
@@ -112,21 +119,38 @@ class MapSolver(object):
         return self.all_n.difference(aset)
 
     def add_clause(self, clause):
-        """Add a given clause to the Map solver."""
+        # 调试：观察写入的阻塞子句（默认关闭）
+        if _DEBUG:
+            try:
+                if len(clause) <= 2:
+                    print(f"[MapSolver][debug] add_clause len={len(clause)} clause={clause}")
+            except Exception:
+                pass
+
         self._solver.add_clause(clause)
         if self.dump is not None:
             self.dump.write(" ".join(str(lit) for lit in clause) + " 0\n")
 
     def block_down(self, frompoint):
-        """Block down from a given set."""
-        clause = self.complement(frompoint)
+        """ 
+        禁止 frompoint 及其所有子集。
+        - 常规情况：添加补集（正文字字面）组成的子句；任何 frompoint 的子集都会把补集全部置为假，从而违反该子句。
+        - 边界情况：当 frompoint 为全集时，补集为空，此时应添加空子句以一次性剪掉整个下方格（这将使求解器不可满足，从而结束搜索，这在全集 SAT 时是正确的）。
+        """
+
+        # 这里的frompoint是刚找到的一个可满足解（比如意图集合 {1, 2}）。
+        # complement会计算出它相对于所有意图全集U的补集。
+        # 如果全集是 {1, 2, 3, 4, 5}，那么补集comp就是 {3, 4, 5}。clause也是{3, 4, 5}。
+        comp = self.complement(set(frompoint))
+        clause = list(comp)
+        # 这里的的意思是下一个解必须包含 3、4、5 中的至少一个
         self.add_clause(clause)
 
     def block_up(self, frompoint):
         """Block up from a given set."""
-        clause = [-i for i in frompoint]
+        # 使用 set 去重并稳定顺序
+        clause = [-i for i in set(frompoint)]
         self.add_clause(clause)
-
 
 class MinicardMapSolver(MapSolver):
     def __init__(self, n, bias=True, rand_seed=None):   # bias=True is a high/inclusion/MUS bias; False is a low/exclusion/MSS bias.
@@ -280,10 +304,6 @@ class MapSolver(MapSolver):
             return None
     
     def next_seed_with_cardinality(self):
-        """
-        带基数约束的种子生成
-        只返回大小 >= cardinality_threshold 的种子
-        """
         max_attempts = 100
         attempts = 0
         
@@ -302,17 +322,11 @@ class MapSolver(MapSolver):
         return None
     
     def block_small_seed(self, small_seed):
-        """
-        阻塞过小的种子
-        """
         if len(small_seed) < self.cardinality_threshold:
             clause = [-i for i in small_seed]
             self.add_clause(clause)
     
     def update_cardinality_threshold(self, new_threshold):
-        """
-        动态更新基数阈值
-        """
         if new_threshold > self.cardinality_threshold:
             old_threshold = self.cardinality_threshold
             self.set_cardinality_threshold(new_threshold)

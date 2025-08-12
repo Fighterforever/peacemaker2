@@ -1,0 +1,29 @@
+{
+    "intent3": [
+        "OSPF",
+        "simple",
+        "NodeID13",
+        "Mexico",
+        [
+            "NodeID13",
+            "NodeID31",
+            "NodeID26",
+            "NodeID15",
+            "Mexico"
+        ]
+    ],
+    "intent4": [
+        "OSPF",
+        "simple",
+        "NodeID13",
+        "Mexico",
+        [
+            "NodeID13",
+            "NodeID29",
+            "NodeID67",
+            "NodeID28",
+            "Belize",
+            "Mexico"
+        ]
+    ]
+}

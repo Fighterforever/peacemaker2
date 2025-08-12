@@ -15,28 +15,33 @@ from itertools import combinations
 
 
 class Resolver:
-    def __init__(self, intents, topology, config=None):
+    def __init__(self, intents, network_data, config=None):
         # self.intents_file = intents_file
         # self.topology_file = topology_file
         self.config = config or self._default_config()
         # self.intents = intents
-        self.topology_data = topology
-
+        self.topology_data = network_data
+        
         all_intents_data = {}
         first_priority_intents = []
         second_priority_intents = []
 
-        if 'priority1' in intents:
-            p1_intents = intents.get('priority1', {})
-            if p1_intents:
-                first_priority_intents.extend(p1_intents.keys())
-                all_intents_data.update(p1_intents)
+        if 'priority1' in intents or 'priority2' in intents:
+            if 'priority1' in intents:
+                p1_intents = intents.get('priority1', {})
+                if p1_intents:
+                    first_priority_intents.extend(p1_intents.keys())
+                    all_intents_data.update(p1_intents)
 
-        if 'priority2' in intents:
-            p2_intents = intents.get('priority2', {})
-            if p2_intents:
-                second_priority_intents.extend(p2_intents.keys())
-                all_intents_data.update(p2_intents)
+            if 'priority2' in intents:
+                p2_intents = intents.get('priority2', {})
+                if p2_intents:
+                    second_priority_intents.extend(p2_intents.keys())
+                    all_intents_data.update(p2_intents)
+        else:
+            # 如果没有优先级键，则将所有意图视为第一优先级
+            first_priority_intents.extend(intents.keys())
+            all_intents_data.update(intents)
 
         self.intents_data = all_intents_data
         self.first_priority_intents = first_priority_intents
@@ -49,8 +54,8 @@ class Resolver:
     def _default_config(self):
         return {
             'bias': 'MUSes',
-            'maximize': False,  # 修正：采用"从大到小"的搜索策略
-            'verbose': True,  # 关闭冗余输出以提升性能
+            'maximize': False,  # 从大到小的搜索策略
+            'verbose': False,  
             'timeout': 1000000,
             'max_results': 1000000,
             'comms_ignore': False
@@ -86,111 +91,130 @@ class Resolver:
             sys.exit(1)
 
     def analyze(self, detectorT1, detectorT2):
-        all_muses, all_msses, max_cardinality = self._run_full_analysis_with_cardinality_pruning(detectorT1, detectorT2)
-        self.all_intents_mus = all_muses
-
-        if not all_msses:
-            raise RuntimeError("分析中止：未能找到任何MSS。")
-
-        max_msses = [mss for mss in all_msses if mss['size'] == max_cardinality]
-
-        # 找到第一优先级意图在最大基数MSS中的最大满足数 k_max
-        max_p1_count = 0
-        if max_msses:
-            max_p1_count = max(
-                sum(1 for iid in mss['intent_ids'] if iid in self.first_priority_intents)
-                for mss in max_msses
-            )
-
-        # 筛选出包含 k_max 个第一优先级意图的候选MSS
-        candidate_msses = [
-            mss for mss in max_msses
-            if sum(1 for iid in mss['intent_ids'] if iid in self.first_priority_intents) == max_p1_count
-        ]
-
-        if not candidate_msses:
-            raise RuntimeError("分析中止：没有候选MSS满足优先级标准。")
-
-        # 只保留这些MSS
-        final_msses = candidate_msses
-
-        self._prepare_results_for_reporting(final_msses, max_p1_count)
-
-        final_results = self._generate_final_solutions()
-        return final_results
-
-    def _run_full_analysis_with_cardinality_pruning(self, detectorT1, detectorT2):
-        print(f"\n=== 开始MARCO分析 ===")
-        print(f"总意图数量: {len(self.intents_data)}")
-        print(f"配置参数: {self.config}")
+        p1_intents = {iid: self.intents_data[iid] for iid in self.first_priority_intents}
+        p2_intents = {iid: self.intents_data[iid] for iid in self.second_priority_intents}
+        print("\n====== 阶段一：独立分析 Priority-1 ======")
+        print(f"Priority-1意图: {list(p1_intents.keys())}")
+        p1_processor = Processor(p1_intents, self.topology_data, detectorT1, detectorT2)
+        muses_p1, msses_p1, max_p1_cardinality = self._run_marco_for_intents(p1_processor, stage_name="Priority-1")
         
-        processor = Processor(self.intents_data, self.topology_data, detectorT1, detectorT2)
-        print(f"创建Processor完成，意图索引映射: {processor.index_to_id}")
+        if not msses_p1:
+            print("警告：Priority-1 意图完全不可满足，没有找到任何 MSS。")
+            max_msses_p1 = [{'intent_ids': [], 'size': 0}]
+        else:
+            max_msses_p1 = [mss for mss in msses_p1 if mss['size'] == max_p1_cardinality]
+        print("\n====== 阶段二：独立分析 Priority-2 ======")
+        if not p2_intents:
+            print("Priority-2 意图为空，跳过分析。")
+            muses_p2, msses_p2, max_p2_cardinality = [], [], 0
+        else:
+            print(f"Priority-2意图: {list(p2_intents.keys())}")
+            p2_processor = Processor(p2_intents, self.topology_data, detectorT1, detectorT2)
+            muses_p2, msses_p2, max_p2_cardinality = self._run_marco_for_intents(p2_processor, stage_name="Priority-2")
         
-        map_solver = MinicardMapSolver(
-            n=len(self.intents_data),
-            bias=(self.config['bias'] == 'MUSes')
-        )
-        print(f"创建MinicardMapSolver完成，偏向: {'MUSes' if self.config['bias'] == 'MUSes' else 'MSSes'}")
-        
-        stats = Statistics()
-        marco_enum = MarcoEnum(
-            intent_processor=processor,
-            map_solver=map_solver,
-            stats=stats,
-            config=self.config
-        )
-        print(f"创建MarcoEnum完成")
+        if not msses_p2:
+            print("警告：Priority-2 意图完全不可满足，没有找到任何 MSS。")
+            max_msses_p2 = [{'intent_ids': [], 'size': 0}]
+        else:
+            max_msses_p2 = [mss for mss in msses_p2 if mss['size'] == max_p2_cardinality]
+            
+        print(f"P2意图分析完成，发现 {len(muses_p2)} 个MUS和 {len(msses_p2)} 个MSS（最大基数: {max_p2_cardinality}）")
+        if not msses_p2:
+            print(f"   - 总P2意图数: {len(p2_intents)}")
+            print(f"   - 发现的MUS数: {len(muses_p2)}")
+            static_intents = [iid for iid, intent in p2_intents.items() if intent[1] in ['static', 'static_route']]
+            print(f"   - 静态路由意图: {static_intents}")
+            print(f"   - 涉及环路的MUS: {[mus for mus in muses_p2 if any(intent_id in static_intents for intent_id in mus['intent_ids'])]}")
+        else:
+            print(f"成功找到 {len(msses_p2)} 个可满足的意图组合")
+
+        # 不存在跨优先级冲突
+        global_muses = muses_p1 + muses_p2
+        print(f"合并后的MUS总数: {len(global_muses)}")
+
+        # 合并MSS：从P1的MSS中找到基数最大的一个作为基础，将这个基础与所有P2的MSS进行组合
+        final_msses = []
+        if not msses_p1:
+            print("P1无MSS，最终解仅来自P2")
+            final_msses = msses_p2
+        elif not msses_p2:
+            print("P2无MSS，最终解仅来自P1的最佳MSS")
+            best_mss_p1 = max(msses_p1, key=len)
+            final_msses = [best_mss_p1]
+        else:
+            best_mss_p1 = max(msses_p1, key=lambda x: x['size'])
+            print(f"找到P1的最佳MSS (大小: {best_mss_p1['size']})，将与 {len(msses_p2)} 个P2 MSS进行组合")
+            for mss_p2 in msses_p2:
+                best_mss_p1_intents = best_mss_p1.get('intent_ids', [])
+                mss_p2_intents = mss_p2.get('intent_ids', [])
+                
+                combined_intents = list(set(best_mss_p1_intents) | set(mss_p2_intents))
+                
+                final_msses.append({
+                    'intent_ids': combined_intents,
+                    'size': len(combined_intents)
+                })
+
+        print(f"最终生成 {len(final_msses)} 个全局MSS")
+
+        # 追加：打印最终全局 MUS 和 MSS 清单，便于人工核对
+        try:
+            print("\n—— 最终全局 MUS 列表 ——")
+            if not global_muses:
+                print("  (无)")
+            else:
+                for i, mus in enumerate(global_muses, 1):
+                    # 兼容两种结构：{'intent_ids': [...], 'size': N} 或 直接是 list
+                    ids = mus.get('intent_ids', mus) if isinstance(mus, dict) else mus
+                    sz = mus.get('size', len(ids)) if isinstance(mus, dict) else len(ids)
+                    print(f"  MUS#{i}: size={sz} intents={ids}")
+
+            print("\n—— 最终全局 MSS 列表 ——")
+            if not final_msses:
+                print("  (无)")
+            else:
+                for i, mss in enumerate(final_msses, 1):
+                    ids = mss.get('intent_ids', mss) if isinstance(mss, dict) else mss
+                    sz = mss.get('size', len(ids)) if isinstance(mss, dict) else len(ids)
+                    print(f"  MSS#{i}: size={sz} intents={ids}")
+        except Exception as _e:
+            # 汇总打印失败不影响主流程
+            pass
+
+        return global_muses, final_msses
+
+    def _run_marco_for_intents(self, processor, stage_name="Unknown"):
+        if len(processor.intents) == 0:
+            print(f"  [跳过] {stage_name}该优先级没有意图，直接返回空结果")
+            return [], [], 0
+            
+        print(f" [{stage_name}] 开始MARCO枚举，意图数量: {len(processor.intents)}")
+        map_solver = MinicardMapSolver(n=len(processor.intents), bias=True)
+        marco = MarcoEnum(processor, map_solver, Statistics(), self.config)
 
         muses, msses = [], []
-        max_cardinality = 0
-        seed_count = 0
-        mus_count = 0
-        mss_count = 0
+        max_card = 0
+        for tp, s in marco.enumerate():
+            ids = [processor.get_intent_id_from_index(i) for i in s]
+            if tp == 'U':
+                print(f" [{stage_name}] 收集到MUS: 索引{sorted(s)} → 意图{ids}")
+                muses.append({'intent_ids': ids, 'size': len(ids)})
+            elif tp == 'S':
+                size = len(ids)
+                print(f" [{stage_name}] 收集到MSS: 索引{sorted(s)} → 意图{ids}")
+                msses.append({'intent_ids': ids, 'size': size})
+                max_card = max(max_card, size)
         
-        print(f"\n=== 开始MARCO枚举 ===")
-        for result_type, result_set in marco_enum.enumerate():
-            seed_count += 1
-            print(f"\n--- 处理第{seed_count}个结果 ---")
-            print(f"结果类型: {result_type}")
-            print(f"结果集合索引: {result_set}")
-            
-            intent_ids = [processor.get_intent_id_from_index(idx) for idx in result_set]
-            print(f"对应意图ID: {intent_ids}")
-            
-            if result_type == 'U':
-                mus_count += 1
-                print(f"发现第{mus_count}个MUS: {intent_ids} (大小: {len(intent_ids)})")
-                muses.append({'intent_ids': intent_ids, 'size': len(intent_ids)})
-                print(f"当前累计MUS数量: {len(muses)}")
-                
-            elif result_type == 'S':
-                mss_count += 1
-                size = len(intent_ids)
-                print(f"发现第{mss_count}个MSS: {intent_ids} (大小: {size})")
-                msses.append({'intent_ids': intent_ids, 'size': size})
-                
-                if size > max_cardinality:
-                    max_cardinality = size
-                    print(f"更新最大基数: {max_cardinality}")
-                    
-                print(f"当前累计MSS数量: {len(msses)}, 最大基数: {max_cardinality}")
+        # 输出增量求解统计
+        print(f"  求解统计:")
+        print(f"     - 增量SAT调用: {marco._incremental_calls}")
+        print(f"     - 完整SAT调用: {marco._fallback_calls}")
+        total_calls = marco._incremental_calls + marco._fallback_calls
+        if total_calls > 0:
+            incremental_ratio = marco._incremental_calls / total_calls * 100
+            print(f"     - 增量求解比例: {incremental_ratio:.1f}%")
         
-        print(f"\n=== MARCO枚举完成 ===")
-        print(f"总处理结果数: {seed_count}")
-        print(f"发现MUS数量: {len(muses)}")
-        print(f"发现MSS数量: {len(msses)}")
-        print(f"最大MSS基数: {max_cardinality}")
-        
-        print(f"\n所有发现的MUS:")
-        for i, mus in enumerate(muses, 1):
-            print(f"  MUS#{i}: {mus['intent_ids']} (大小: {mus['size']})")
-            
-        print(f"\n所有发现的MSS:")
-        for i, mss in enumerate(msses, 1):
-            print(f"  MSS#{i}: {mss['intent_ids']} (大小: {mss['size']})")
-            
-        return muses, msses, max_cardinality
+        return muses, msses, max_card
 
     def _prepare_results_for_reporting(self, final_msses, max_p1_count):
         self.final_extended_mss = []

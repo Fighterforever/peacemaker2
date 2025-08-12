@@ -80,7 +80,7 @@ def get_path_expr(paths, var_dict, var_num, variables, constraints, intent_cons)
         path_var = var
 
         for i in range(1, len(path) - 1):
-            key = f'{path[i]}_{path[i + 1]}'
+            key = f'{path[i]}_to_{path[i + 1]}'
             if key not in var_dict.keys():
                 var_num += 1
                 var = f'x{var_num}'
@@ -200,7 +200,7 @@ class detectorT1:
                     path_var = var
 
                     for i in range(1, len(path) - 1):
-                        key = f'{path[i]}_{path[i + 1]}'
+                        key = f'{path[i]}_to_{path[i + 1]}'
                         if key not in var_dict.keys():
                             var_num += 1
                             var = f'x{var_num}'
@@ -266,7 +266,7 @@ class detectorT1:
                     path_var = var
 
                     for i in range(1, len(path) - 1):
-                        key = f'{path[i]}_{path[i + 1]}'
+                        key = f'{path[i]}_to_{path[i + 1]}'
                         if key not in var_dict.keys():
                             var_num += 1
                             var = f'x{var_num}'
@@ -330,7 +330,7 @@ class detectorT1:
                     path_var = var
 
                     for i in range(1, len(path) - 1):
-                        key = f'{path[i]}_{path[i + 1]}'
+                        key = f'{path[i]}_to_{path[i + 1]}'
                         if key not in var_dict.keys():
                             var_num += 1
                             var = f'x{var_num}'

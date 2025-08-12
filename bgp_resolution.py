@@ -12,17 +12,22 @@ class BGP_resolver:
     def classify_intents_trgs(self, intents):
         classifications = {}
         for intent_id, intent in intents.items():
-            dst = intent[3]
-            if dst not in classifications:
-                classifications[dst] = {}
-                classifications[dst][intent_id] = intent
+            intent_type = intent[1]
+            if intent_type in ['static', 'static_route']:
+                key = 'sdTRG'
+                if key not in classifications:
+                    classifications[key] = {}
+                classifications[key][intent_id] = intent
             else:
-                classifications[dst][intent_id] = intent
-
+                dst = intent[3]
+                key = f'dTRG{dst}'
+                if key not in classifications:
+                    classifications[key] = {}
+                classifications[key][intent_id] = intent
         return classifications
 
     def resolve_dTRGs(self, intents):
-        check_result, _ = self.dectorT1.detectorBGP.detect_intents(intents, self.topology)
+        check_result = self.dectorT1.detectorBGP.detect_intents(intents, self.topology)
         print('bgp dTRG', check_result)
 
 
