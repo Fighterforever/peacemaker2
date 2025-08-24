@@ -9,10 +9,10 @@ from resolution import Resolver
 
 
 class OSPF_resolver:
-    def __init__(self, network_data):
+    def __init__(self, network_data, config_data=None):
         self.network_data = network_data
         self.dectorT1 = detector_T1()
-        self.dectorT2 = detector_T2()
+        self.dectorT2 = detector_T2(config_data)
 
 
     def resolve_allTRGs(self, intents):

@@ -1,0 +1,106 @@
+=== peaceMaker 详细运行日志 ===
+开始时间: 2025-08-12 15:05:32.852259
+日志文件: ./peaceMaker_detailed_log_20250812_150532.txt
+命令行参数: Namespace(data_file='input/data_bgp_20.json', log_dir='.', config_path='NetworkDetection/local_configs.json')
+==================================================
+加载数据文件: input/data_bgp_20.json
+数据文件加载成功
+意图数量: 23
+路由器配置数量: 70
+
+生成网络拓扑...
+从配置中提取到 70 个路由器和 85 个链接
+
+分类意图协议...
+OSPF意图数: 0
+BGP意图数: 23
+
+创建求解器...
+[GRAPH] IF Belize.Fa0/0 addr=10.0.24.2/24 network_key=10.0.24.0/24
+[GRAPH] IF Belize.Fa0/1 addr=10.0.46.2/24 network_key=10.0.46.0/24
+[GRAPH] IF Belize.lo0 addr=192.168.4.1/24 network_key=192.168.4.0/24
+[GRAPH] IF Mexico.Fa0/0 addr=10.0.24.1/24 network_key=10.0.24.0/24
+[GRAPH] IF Mexico.Fa0/1 addr=10.0.25.1/24 network_key=10.0.25.0/24
+[GRAPH] IF Mexico.lo0 addr=192.168.21.1/24 network_key=192.168.21.0/24
+[GRAPH] IF NodeID15.Fa0/0 addr=10.0.25.2/24 network_key=10.0.25.0/24
+[GRAPH] IF NodeID15.Fa0/1 addr=10.0.29.1/24 network_key=10.0.29.0/24
+[GRAPH] IF NodeID15.lo0 addr=192.168.27.1/24 network_key=192.168.27.0/24
+[GRAPH] group 10.0.24.0/24: Belize.Fa0/0, Mexico.Fa0/0
+[GRAPH] group 10.0.46.0/24: Belize.Fa0/1, NodeID28.Fa0/0
+[GRAPH] group 10.0.25.0/24: Mexico.Fa0/1, NodeID15.Fa0/0
+[GRAPH] group 10.0.29.0/24: NodeID15.Fa0/1, NodeID26.Fa0/0
+成功初始化完整环路检测器
+求解器创建完成
+
+开始处理23个BGP意图...
+调用通用Resolver.analyze()（BGP 走 MUS/MSS 管线）...
+[GRAPH] IF Belize.Fa0/0 addr=10.0.24.2/24 network_key=10.0.24.0/24
+[GRAPH] IF Belize.Fa0/1 addr=10.0.46.2/24 network_key=10.0.46.0/24
+[GRAPH] IF Belize.lo0 addr=192.168.4.1/24 network_key=192.168.4.0/24
+[GRAPH] IF Mexico.Fa0/0 addr=10.0.24.1/24 network_key=10.0.24.0/24
+[GRAPH] IF Mexico.Fa0/1 addr=10.0.25.1/24 network_key=10.0.25.0/24
+[GRAPH] IF Mexico.lo0 addr=192.168.21.1/24 network_key=192.168.21.0/24
+[GRAPH] IF NodeID15.Fa0/0 addr=10.0.25.2/24 network_key=10.0.25.0/24
+[GRAPH] IF NodeID15.Fa0/1 addr=10.0.29.1/24 network_key=10.0.29.0/24
+[GRAPH] IF NodeID15.lo0 addr=192.168.27.1/24 network_key=192.168.27.0/24
+[GRAPH] group 10.0.24.0/24: Belize.Fa0/0, Mexico.Fa0/0
+[GRAPH] group 10.0.46.0/24: Belize.Fa0/1, NodeID28.Fa0/0
+[GRAPH] group 10.0.25.0/24: Mexico.Fa0/1, NodeID15.Fa0/0
+[GRAPH] group 10.0.29.0/24: NodeID15.Fa0/1, NodeID26.Fa0/0
+成功初始化完整环路检测器
+
+====== 阶段一：独立分析 Priority-1 ======
+Priority-1意图: ['intent4', 'intent5', 'intent6', 'intent7', 'intent11', 'intent12', 'intent13', 'intent14', 'intent18', 'intent19', 'intent20', 'intent21']
+
+[生成意图Z3变量指纹...]
+  Intent 'intent4': 1 个变量
+  Intent 'intent5': 1 个变量
+  Intent 'intent6': 1 个变量
+  Intent 'intent11': 1 个变量
+  Intent 'intent12': 1 个变量
+  Intent 'intent13': 1 个变量
+  Intent 'intent18': 1 个变量
+  Intent 'intent19': 1 个变量
+  Intent 'intent20': 1 个变量
+[完成] 为 9 个意图生成了Z3变量指纹
+
+ [Priority-1] 开始MARCO枚举，意图数量: 12
+
+!!! 程序执行出错 !!!
+错误信息: /app/libminicard.so: invalid ELF header
+详细错误堆栈:
+Traceback (most recent call last):
+  File "/app/main.py", line 184, in main
+    _ = resolver.analyze(t1, t2)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/resolution.py", line 99, in analyze
+    muses_p1, msses_p1, max_p1_cardinality = self._run_marco_for_intents(p1_processor, stage_name="Priority-1")
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/resolution.py", line 192, in _run_marco_for_intents
+    map_solver = MinicardMapSolver(n=len(processor.intents), bias=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/map_solver.py", line 164, in __init__
+    self._solver = minisolvers.MinicardSolver()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/minisolvers.py", line 576, in __init__
+    super(MinicardSolver, self).__init__("libminicard" + lib_ext)
+  File "/app/minisolvers.py", line 56, in __init__
+    self._setup_lib(libfilename)
+  File "/app/minisolvers.py", line 583, in _setup_lib
+    super(MinicardSolver, self)._setup_lib(libfilename)
+  File "/app/minisolvers.py", line 70, in _setup_lib
+    self.lib = ctypes.cdll.LoadLibrary(dirname+'/'+libfilename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.11/lib/python3.12/ctypes/__init__.py", line 460, in LoadLibrary
+    return self._dlltype(name)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.11/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: /app/libminicard.so: invalid ELF header
+Exception ignored in: <function Solver.__del__ at 0x7f87b72a49a0>
+Traceback (most recent call last):
+  File "/app/minisolvers.py", line 132, in __del__
+    self.lib.Solver_delete(self.s)
+    ^^^^^^^^
+AttributeError: 'MinicardSolver' object has no attribute 'lib'
